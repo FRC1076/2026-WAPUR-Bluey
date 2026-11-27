@@ -1,0 +1,103 @@
+// Copyright (c) FRC 1076 PiHi Samurai
+// You may use, distribute, and modify this software under the terms of
+// the license found in the root directory of this project
+
+package frc.robot.subsystems;
+
+import frc.robot.subsystems.drum.DrumConstants;
+import frc.robot.subsystems.elevator.ElevatorConstants;
+import frc.robot.subsystems.grabber.GrabberConstants;
+import frc.robot.subsystems.indexer.IndexerConstants;
+import frc.robot.subsystems.pickleballintake.PickleballIntakeConstants;
+
+public class SuperstructureConstants {
+    // Elevator heights for the crate states, in meters
+    public static final double kHomeHeightMeters = ElevatorConstants.kBackwardPositionLimit;
+    public static final double kIntakeHeightMeters = ElevatorConstants.kBackwardPositionLimit; // TODO: measure real intake height
+
+    public static final double kPreL1HeightMeters = ElevatorConstants.kLevel1HeightMeters;
+    public static final double kPreL2HeightMeters = ElevatorConstants.kLevel2HeightMeters;
+    public static final double kPreL3HeightMeters = ElevatorConstants.kLevel3HeightMeters;
+    public static final double kPreL4HeightMeters = ElevatorConstants.kLevel4HeightMeters;
+
+    // Because of how the grabber is designed, we score slightly below the pre-scoring height
+    public static final double kScoreDropMeters = 0.05; // TODO: tune this value
+
+    public static final double kScoreL1HeightMeters = kPreL1HeightMeters - kScoreDropMeters;
+    public static final double kScoreL2HeightMeters = kPreL2HeightMeters - kScoreDropMeters;
+    public static final double kScoreL3HeightMeters = kPreL3HeightMeters - kScoreDropMeters;
+    public static final double kScoreL4HeightMeters = kPreL4HeightMeters - kScoreDropMeters;
+
+    // Grabber voltages for the crate states
+    public static final double kGrabberIntakeVolts = GrabberConstants.kIntakeVolts;
+    public static final double kGrabberScoreVolts = GrabberConstants.kOuttakeVolts;
+
+    public static enum CrateState {
+        /** list of all possible crate states and their inputs: elevator height, left grabber, right grabber */
+        HOME(kHomeHeightMeters, 0, 0),
+
+        INTAKE_LEFT(kIntakeHeightMeters, kGrabberIntakeVolts, 0),
+        INTAKE_RIGHT(kIntakeHeightMeters, 0, kGrabberIntakeVolts),
+
+        PRE_L1(kPreL1HeightMeters, 0, 0),
+        PRE_L2(kPreL2HeightMeters, 0, 0),
+        PRE_L3(kPreL3HeightMeters, 0, 0),
+        PRE_L4(kPreL4HeightMeters, 0, 0),
+
+        SCORE_L1_LEFT(kScoreL1HeightMeters, kGrabberScoreVolts, 0),
+        SCORE_L1_RIGHT(kScoreL1HeightMeters, 0, kGrabberScoreVolts),
+        SCORE_L2_LEFT(kScoreL2HeightMeters, kGrabberScoreVolts, 0),
+        SCORE_L2_RIGHT(kScoreL2HeightMeters, 0, kGrabberScoreVolts),
+        SCORE_L3_LEFT(kScoreL3HeightMeters, kGrabberScoreVolts, 0),
+        SCORE_L3_RIGHT(kScoreL3HeightMeters, 0, kGrabberScoreVolts),
+        SCORE_L4_LEFT(kScoreL4HeightMeters, kGrabberScoreVolts, 0),
+        SCORE_L4_RIGHT(kScoreL4HeightMeters, 0, kGrabberScoreVolts);
+
+        public final double elevatorHeightMeters;
+        public final double leftGrabberVoltage;
+        public final double rightGrabberVoltage;
+
+        /** constructor for crate states */
+        private CrateState(
+            double elevatorHeightMeters,
+            double leftGrabberVoltage,
+            double rightGrabberVoltage
+        ) {
+            this.elevatorHeightMeters = elevatorHeightMeters;
+            this.leftGrabberVoltage = leftGrabberVoltage;
+            this.rightGrabberVoltage = rightGrabberVoltage;
+        }
+    }
+
+    // Pickleball setpoints for the ball states
+    public static final double kBallIntakeVolts = PickleballIntakeConstants.kIntakeVolts;
+    public static final double kIndexForwardVolts = IndexerConstants.kIndexVolts;
+    public static final double kIndexReverseVolts = IndexerConstants.kReverseVolts;
+    public static final double kFlywheelMaxRadPerSec = DrumConstants.kMaxVelocityRadPerSec;
+    public static final double kFlywheelReverseRadPerSec = -100; // TODO: tune this value
+
+    public static enum BallState {
+        /** list of all possible ball states and their inputs: intake, indexer, flywheel */
+        IDLE(0, 0, 0),
+        INTAKE(kBallIntakeVolts, 0, 0),
+        /** Runs the indexer and flywheel backwards to push out stored balls */
+        EJECT(0, kIndexReverseVolts, kFlywheelReverseRadPerSec),
+        SPINUP(0, 0, kFlywheelMaxRadPerSec),
+        SHOOT(kBallIntakeVolts, kIndexForwardVolts, kFlywheelMaxRadPerSec);
+
+        public final double intakeVoltage;
+        public final double indexVoltage;
+        public final double flywheelSpeedRadPerSec;
+
+        /** constructor for ball states */
+        private BallState(
+            double intakeVoltage,
+            double indexVoltage,
+            double flywheelSpeedRadPerSec
+        ) {
+            this.intakeVoltage = intakeVoltage;
+            this.indexVoltage = indexVoltage;
+            this.flywheelSpeedRadPerSec = flywheelSpeedRadPerSec;
+        }
+    }
+}

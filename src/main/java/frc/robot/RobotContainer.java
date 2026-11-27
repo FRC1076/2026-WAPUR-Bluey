@@ -15,6 +15,7 @@ import frc.robot.Constants.SystemConstants.RobotMode;
 import frc.robot.commands.PickleballCommands;
 import frc.robot.commands.drive.TeleopDriveCommand;
 import frc.robot.subsystems.Elastic;
+import frc.robot.subsystems.Superstructure;
 import frc.robot.subsystems.drive.DriveIOHardware;
 import frc.robot.subsystems.drive.DriveIOSim;
 import frc.robot.subsystems.drive.DriveSubsystem;
@@ -67,6 +68,8 @@ public class RobotContainer {
     private final IndexerSubsystem m_indexer;
     private final DrumSubsystem m_drum;
 
+    private final Superstructure m_superstructure;
+
     private final VisionLocalizationSystem m_vision;
 
     private final Elastic m_elastic;
@@ -112,6 +115,16 @@ public class RobotContainer {
             m_indexer = new IndexerSubsystem(new IndexerIODisabled());
             m_drum = new DrumSubsystem(new DrumIODisabled());
         }
+
+        // Create the superstructure that brings all of the mechanisms together
+        m_superstructure = new Superstructure(
+            m_elevator,
+            m_leftGrabber,
+            m_rightGrabber,
+            m_pickleballIntake,
+            m_indexer,
+            m_drum
+        );
 
         teleopDriveCommand = new TeleopDriveCommand(
             m_drive,

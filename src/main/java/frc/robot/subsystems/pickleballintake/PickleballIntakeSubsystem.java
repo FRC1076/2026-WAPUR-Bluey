@@ -29,9 +29,9 @@ public class PickleballIntakeSubsystem extends SubsystemBase {
         return startEnd(() -> io.runVolts(volts), () -> io.runVolts(0.0));
     }
 
-    /** Runs the intake at the given velocity */
+    /** Sets the intake's voltage. Keeps running after the command ends! */
     public Command applyVoltage(double volts) {
-        return Commands.runOnce(() -> io.runVolts(volts));
+        return runOnce(() -> io.runVolts(volts));
     }
 
     /** Runs the intake at the given velocity, and stops it when the command ends */

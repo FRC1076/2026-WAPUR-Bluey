@@ -32,6 +32,11 @@ public class LeftGrabberSubsystem extends SubsystemBase {
         );
     }
 
+    /** Sets the grabber's voltage. Keeps running after the command ends! */
+    public Command applyVoltage(double volts) {
+        return runOnce(() -> io.runVolts(volts));
+    }
+
     /** Runs the grabber at the given velocity, and stops it when the command ends */
     public Command runVelocity(double radPerSec) {
         return startEnd(

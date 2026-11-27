@@ -38,6 +38,7 @@ public class SuperstructureConstants {
 
         INTAKE_LEFT(kIntakeHeightMeters, kGrabberIntakeVolts, 0),
         INTAKE_RIGHT(kIntakeHeightMeters, 0, kGrabberIntakeVolts),
+        INTAKE_BOTH(kIntakeHeightMeters, kGrabberIntakeVolts, kGrabberIntakeVolts),
 
         PRE_L1(kPreL1HeightMeters, 0, 0),
         PRE_L2(kPreL2HeightMeters, 0, 0),

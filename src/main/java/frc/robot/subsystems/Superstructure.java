@@ -141,6 +141,10 @@ public class Superstructure {
     public class SuperstructureCommandFactory {
         private final Superstructure m_superstructure;
 
+        private final SelectWithFallbackCommandFactory<CrateState> m_intakeLeftFactory;
+        private final SelectWithFallbackCommandFactory<CrateState> m_intakeRightFactory;
+        private final SelectWithFallbackCommandFactory<CrateState> m_endIntakeLeftFactory;
+        private final SelectWithFallbackCommandFactory<CrateState> m_endIntakeRightFactory;
         private final SelectWithFallbackCommandFactory<CrateState> m_scoreLeftFactory;
         private final SelectWithFallbackCommandFactory<CrateState> m_scoreRightFactory;
         private final SelectWithFallbackCommandFactory<CrateState> m_endScoreFactory;
@@ -149,6 +153,44 @@ public class Superstructure {
             this.m_superstructure = superstructure;
 
             Supplier<CrateState> crateState = () -> m_superstructure.getSuperState().getCrateState();
+
+            // Intaking one side while the other side is already intaking runs both
+            m_intakeLeftFactory = new SelectWithFallbackCommandFactory<>(
+                Map.of(
+                    CrateState.INTAKE_RIGHT, applyLater(CrateState.INTAKE_BOTH),
+                    CrateState.INTAKE_BOTH, applyLater(CrateState.INTAKE_BOTH)
+                ),
+                applyLater(CrateState.INTAKE_LEFT),
+                crateState
+            );
+
+            m_intakeRightFactory = new SelectWithFallbackCommandFactory<>(
+                Map.of(
+                    CrateState.INTAKE_LEFT, applyLater(CrateState.INTAKE_BOTH),
+                    CrateState.INTAKE_BOTH, applyLater(CrateState.INTAKE_BOTH)
+                ),
+                applyLater(CrateState.INTAKE_RIGHT),
+                crateState
+            );
+
+            // Ending one side leaves the other side intaking
+            m_endIntakeLeftFactory = new SelectWithFallbackCommandFactory<>(
+                Map.of(
+                    CrateState.INTAKE_BOTH, applyLater(CrateState.INTAKE_RIGHT),
+                    CrateState.INTAKE_LEFT, applyLater(CrateState.HOME)
+                ),
+                Commands::none,
+                crateState
+            );
+
+            m_endIntakeRightFactory = new SelectWithFallbackCommandFactory<>(
+                Map.of(
+                    CrateState.INTAKE_BOTH, applyLater(CrateState.INTAKE_LEFT),
+                    CrateState.INTAKE_RIGHT, applyLater(CrateState.HOME)
+                ),
+                Commands::none,
+                crateState
+            );
 
             // The score states are also keys so that one side can be scored right after
             // the other without leaving the level
@@ -210,14 +252,29 @@ public class Superstructure {
             return m_superstructure.applyCrateStateAllParallel(CrateState.HOME);
         }
 
-        /** Intake a crate into the left side of the grabber */
+        /** Intake a crate into the left side of the grabber. Intakes both if the right side is intaking. */
         public Command intakeCrateLeft() {
-            return m_superstructure.applyCrateStateAllParallel(CrateState.INTAKE_LEFT);
+            return m_intakeLeftFactory.buildCommand();
         }
 
-        /** Intake a crate into the right side of the grabber */
+        /** Intake a crate into the right side of the grabber. Intakes both if the left side is intaking. */
         public Command intakeCrateRight() {
-            return m_superstructure.applyCrateStateAllParallel(CrateState.INTAKE_RIGHT);
+            return m_intakeRightFactory.buildCommand();
+        }
+
+        /** Intake crates into both sides of the grabber */
+        public Command intakeCrateBoth() {
+            return m_superstructure.applyCrateStateAllParallel(CrateState.INTAKE_BOTH);
+        }
+
+        /** Stop intaking on the left side. The right side keeps going if it was intaking too. */
+        public Command endIntakeCrateLeft() {
+            return m_endIntakeLeftFactory.buildCommand();
+        }
+
+        /** Stop intaking on the right side. The left side keeps going if it was intaking too. */
+        public Command endIntakeCrateRight() {
+            return m_endIntakeRightFactory.buildCommand();
         }
 
         public Command preL1() {

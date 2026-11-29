@@ -46,6 +46,11 @@ public class DrumConstants {
     public static final double kReverseVolts = -3; // TODO: tune this value
     public static final double kMaxSpinUpSeconds = 1.0; // shooter feeds after this long even if the drum isn't up to speed yet, TODO: tune this value
 
+    // Clearing balls out of the drum (running backwards)
+    public static final double kClearedCurrentAmps = -3; // drum is clear once current is above this, TODO: tune this value
+    public static final double kMinClearSeconds = 0.25; // TODO: tune this value
+    public static final double kMaxClearSeconds = 2.0; // move on after this long even if the current never recovers, TODO: tune this value
+
     // FOC
     public static final boolean kUseFOC = true;
 }

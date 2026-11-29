@@ -320,8 +320,8 @@ public class Superstructure {
             return m_superstructure.applyBallStateAllParallel(BallState.INTAKE);
         }
 
-        /** Push stored balls back out */
-        public Command ejectBalls() {
+        /** Run the indexer and flywheel backwards to clear balls from the flywheel */
+        public Command clearBallsFromFlywheel() {
             return m_superstructure.applyBallStateAllParallel(BallState.EJECT);
         }
 

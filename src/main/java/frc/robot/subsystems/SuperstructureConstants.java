@@ -82,7 +82,7 @@ public class SuperstructureConstants {
         IDLE(0, 0, 0),
         INTAKE(kBallIntakeVolts, 0, 0),
         /** Runs the indexer and flywheel backwards to push out stored balls */
-        EJECT(0, kIndexReverseVolts, kFlywheelReverseRadPerSec),
+        CLEAR_FLYWHEEL(0, kIndexReverseVolts, kFlywheelReverseRadPerSec),
         SPINUP(0, 0, kFlywheelMaxRadPerSec),
         SHOOT(kBallIntakeVolts, kIndexForwardVolts, kFlywheelMaxRadPerSec);
 

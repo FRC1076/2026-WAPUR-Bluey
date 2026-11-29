@@ -322,7 +322,7 @@ public class Superstructure {
 
         /** Run the indexer and flywheel backwards to clear balls from the flywheel */
         public Command clearBallsFromFlywheel() {
-            return m_superstructure.applyBallStateAllParallel(BallState.EJECT);
+            return m_superstructure.applyBallStateAllParallel(BallState.CLEAR_FLYWHEEL);
         }
 
         /** Spin the flywheel up to max speed */

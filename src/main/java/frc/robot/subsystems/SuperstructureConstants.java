@@ -85,7 +85,7 @@ public class SuperstructureConstants {
         /** Runs the indexer and flywheel backwards to push out stored balls */
         CLEAR_FLYWHEEL(0, kIndexReverseVolts, kFlywheelReverseRadPerSec),
         /** Runs the intake, indexer, and flywheel all backwards to clear jams */
-        UNJAM(kBallReverseVolts, kIndexReverseVolts, kFlywheelReverseRadPerSec),
+        REVERSE_ALL(kBallReverseVolts, kIndexReverseVolts, kFlywheelReverseRadPerSec),
         SPINUP(0, 0, kFlywheelMaxRadPerSec),
         SHOOT(kBallIntakeVolts, kIndexForwardVolts, kFlywheelMaxRadPerSec);
 

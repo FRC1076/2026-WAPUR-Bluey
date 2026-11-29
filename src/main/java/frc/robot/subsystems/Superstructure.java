@@ -334,5 +334,15 @@ public class Superstructure {
         public Command shootBalls() {
             return m_superstructure.applyBallStateAllParallel(BallState.SHOOT);
         }
+
+        public Command runPickleballShootSequence() {
+            return Commands.sequence(
+                clearBallsFromFlywheel(),
+                Commands.waitSeconds(1), // TODO: change to like wait until the flywheel's current pull is greater than -3 amps or something (the amount should be a constant, will probably have to make a method that returns that in ElevatorSubsystem)
+                spinUpFlywheel(),
+                Commands.waitUntil(() -> m_flywheel.atSetpoint()),
+                shootBalls()
+            );
+        }
     }
 }

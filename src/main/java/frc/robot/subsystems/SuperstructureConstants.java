@@ -72,6 +72,7 @@ public class SuperstructureConstants {
 
     // Pickleball setpoints for the ball states
     public static final double kBallIntakeVolts = PickleballIntakeConstants.kIntakeVolts;
+    public static final double kBallReverseVolts = PickleballIntakeConstants.kReverseVolts;
     public static final double kIndexForwardVolts = IndexerConstants.kIndexVolts;
     public static final double kIndexReverseVolts = IndexerConstants.kReverseVolts;
     public static final double kFlywheelMaxRadPerSec = DrumConstants.kMaxVelocityRadPerSec;
@@ -83,6 +84,8 @@ public class SuperstructureConstants {
         INTAKE(kBallIntakeVolts, 0, 0),
         /** Runs the indexer and flywheel backwards to push out stored balls */
         CLEAR_FLYWHEEL(0, kIndexReverseVolts, kFlywheelReverseRadPerSec),
+        /** Runs the intake, indexer, and flywheel all backwards to clear jams */
+        UNJAM(kBallReverseVolts, kIndexReverseVolts, kFlywheelReverseRadPerSec),
         SPINUP(0, 0, kFlywheelMaxRadPerSec),
         SHOOT(kBallIntakeVolts, kIndexForwardVolts, kFlywheelMaxRadPerSec);
 

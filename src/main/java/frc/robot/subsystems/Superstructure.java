@@ -326,6 +326,11 @@ public class Superstructure {
             return m_superstructure.applyBallStateAllParallel(BallState.CLEAR_FLYWHEEL);
         }
 
+        /** Run the pickleball intake, indexer, and flywheel backwards to clear jams. Keeps running until another ball state is applied. */
+        public Command unjamBalls() {
+            return m_superstructure.applyBallStateAllParallel(BallState.UNJAM);
+        }
+
         /** Spin the flywheel up to max speed */
         public Command spinUpFlywheel() {
             return m_superstructure.applyBallStateAllParallel(BallState.SPINUP);

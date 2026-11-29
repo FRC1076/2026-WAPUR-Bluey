@@ -131,7 +131,7 @@ public class Superstructure {
             setBallState(state),
             m_pickleballIntake.applyVoltage(state.intakeVoltage),
             m_indexer.applyVoltage(state.indexVoltage),
-            // Cut power instead of holding zero velocity so the flywheel can coast down
+            // Cut power instead of holding zero velocity so the flywheel can stop properly
             state.flywheelSpeedRadPerSec == 0
                 ? m_flywheel.stop()
                 : m_flywheel.applyVelocity(state.flywheelSpeedRadPerSec)

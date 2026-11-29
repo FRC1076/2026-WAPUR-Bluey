@@ -21,7 +21,7 @@ public class DrumConstants {
     public static final double kStatorCurrentLimit = 80;
 
     public static final InvertedValue kInverted = InvertedValue.Clockwise_Positive; // TODO: confirm direction
-    public static final NeutralModeValue kNeutralMode = NeutralModeValue.Coast; // Let the drum spin down freely, TODO: confirm that we want this
+    public static final NeutralModeValue kNeutralMode = NeutralModeValue.Brake; // Let the drum spin down freely, TODO: confirm that we want this
 
     // Gear ratio
     public static final double kGearRatio = 1; // TODO: confirm gear ratio

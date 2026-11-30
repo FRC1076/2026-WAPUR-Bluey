@@ -162,7 +162,7 @@ public class RobotContainer {
     /** Bind triggers on driver controller to commands */
     private void configureDriverBindings() {
         m_drive.setDefaultCommand(teleopDriveCommand);
-        var factory = m_superstructure.getCommandFactory();
+        var commandFactory = m_superstructure.getCommandFactory();
 
         // Brake: L3 or R3 (held)
         m_driverController.L3().or(m_driverController.R3())
@@ -174,75 +174,97 @@ public class RobotContainer {
 
         // Grabber intake left / right: L2 / R2 (held)
         m_driverController.L2()
-            .onTrue(factory.intakeCrateLeft())
-            .onFalse(factory.endIntakeCrateLeft());
+            .onTrue(commandFactory.intakeCrateLeft())
+            .onFalse(commandFactory.endIntakeCrateLeft());
         m_driverController.R2()
-            .onTrue(factory.intakeCrateRight())
-            .onFalse(factory.endIntakeCrateRight());
+            .onTrue(commandFactory.intakeCrateRight())
+            .onFalse(commandFactory.endIntakeCrateRight());
 
         // Grabber outtake (score) left / right: L1 / R1 (held)
         m_driverController.L1()
-            .onTrue(factory.scoreCrateLeft())
-            .onFalse(factory.endScoreCrate());
+            .onTrue(commandFactory.scoreCrateLeft())
+            .onFalse(commandFactory.endScoreCrate());
         m_driverController.R1()
-            .onTrue(factory.scoreCrateRight())
-            .onFalse(factory.endScoreCrate());
+            .onTrue(commandFactory.scoreCrateRight())
+            .onFalse(commandFactory.endScoreCrate());
 
         // Pickleball shooter: D-pad up (held)
         m_driverController.povUp()
-            .onTrue(factory.runPickleballShootSequence())
-            .onFalse(factory.idleBalls());
+            .onTrue(commandFactory.runPickleballShootSequence())
+            .onFalse(commandFactory.idleBalls());
 
         // Pickleball intake: D-pad down (held)
         m_driverController.povDown()
-            .onTrue(factory.intakeBalls())
-            .onFalse(factory.idleBalls());
+            .onTrue(commandFactory.intakeBalls())
+            .onFalse(commandFactory.idleBalls());
 
         // Elevator levels 1-4: Cross / Circle / Square / Triangle
-        m_driverController.cross().onTrue(factory.preL1());
-        m_driverController.circle().onTrue(factory.preL2());
-        m_driverController.square().onTrue(factory.preL3());
-        m_driverController.triangle().onTrue(factory.preL4());
+        m_driverController.cross().onTrue(commandFactory.preL1());
+        m_driverController.circle().onTrue(commandFactory.preL2());
+        m_driverController.square().onTrue(commandFactory.preL3());
+        m_driverController.triangle().onTrue(commandFactory.preL4());
     }
 
     /** Bind triggers on operator controller to commands */
     private void configureOperatorBindings() {
-        var factory = m_superstructure.getCommandFactory();
+        var commandFactory = m_superstructure.getCommandFactory();
 
-        // Run first step in shooting sequence
+        // Run first step in shooting sequence (move balls out of flywheel)
+        m_operatorController.povLeft()
+            .onTrue(commandFactory.clearBallsFromFlywheel())
+            .onFalse(commandFactory.idleBalls());
+
+        // Run second step in shooting sequence (spin up flywheel)
+        m_operatorController.povRight()
+            .onTrue(commandFactory.spinUpFlywheel())
+            .onFalse(commandFactory.idleBalls());
+
+        // Run last step in shooting sequence (shoot!)
         m_operatorController.povUp()
-            .onTrue(factory.clearBallsFromFlywheel())
-            .onFalse(factory.idleBalls());
+            .onTrue(commandFactory.shootBalls())
+            .onFalse(commandFactory.idleBalls());
 
         // Pickleball intake backwards: D-pad down (held). Reverses the intake, indexer and flywheel together.
         m_operatorController.povDown()
-            .onTrue(factory.reverseAllBallMotors())
-            .onFalse(factory.idleBalls());
+            .onTrue(commandFactory.reverseAllBallMotors())
+            .onFalse(commandFactory.idleBalls());
 
         // Elevator increment up: right stick pushed up (stick up is negative Y)
         m_operatorController.rightActive()
+            .onTrue(m_superstructure.manualCrateState())
             .whileTrue(m_elevator.runVoltageUnrestricted(() -> (-1 * m_operatorController.getRightY() * ElevatorConstants.kElevatorManualControlVolts) + ElevatorConstants.kG))
             .onFalse(m_elevator.applyVoltage(ElevatorConstants.kG));
 
         // Re-zero the elevator encoder: Back. Only press with the carriage on the bottom stop!
         m_operatorController.back()
-            .onTrue(m_elevator.zero());
+            .onTrue(Commands.parallel(
+                m_superstructure.manualCrateState(), 
+                m_elevator.zero()
+            ));
 
         // Run right grabber in
         m_operatorController.a()
-            .whileTrue(m_rightGrabber.runVoltage(RightGrabberConstants.kIntakeVolts));
+            .onTrue(m_superstructure.manualCrateState())
+            .whileTrue(m_rightGrabber.runVoltage(RightGrabberConstants.kIntakeVolts))
+            .onFalse(m_rightGrabber.stop());
 
         // Run right grabber out
         m_operatorController.b()
-            .whileTrue(m_rightGrabber.runVoltage(-RightGrabberConstants.kIntakeVolts));
+            .onTrue(m_superstructure.manualCrateState())
+            .whileTrue(m_rightGrabber.runVoltage(-RightGrabberConstants.kIntakeVolts))
+            .onFalse(m_rightGrabber.stop());
         
         // Run left grabber in
         m_operatorController.x()
-            .whileTrue(m_leftGrabber.runVoltage(LeftGrabberConstants.kIntakeVolts));
+            .onTrue(m_superstructure.manualCrateState())
+            .whileTrue(m_leftGrabber.runVoltage(LeftGrabberConstants.kIntakeVolts))
+            .onFalse(m_leftGrabber.stop());
 
         // Run left grabber out
         m_operatorController.x()
-            .whileTrue(m_leftGrabber.runVoltage(-LeftGrabberConstants.kIntakeVolts));
+            .onTrue(m_superstructure.manualCrateState())
+            .whileTrue(m_leftGrabber.runVoltage(-LeftGrabberConstants.kIntakeVolts))
+            .onFalse(m_leftGrabber.stop());
     }
 
     /**
@@ -306,9 +328,6 @@ public class RobotContainer {
 
     /** Command to change which alliance we are on */
     public void setAlliance(Alliance newAlliance) {
-        // m_drive.setAllianceRotation(newAlliance);
-        // m_superstructure.setTeamColor(newAlliance);
-
-        // TODO: uncomment when these exist
+        m_drive.setAllianceRotation(newAlliance);
     }
 }

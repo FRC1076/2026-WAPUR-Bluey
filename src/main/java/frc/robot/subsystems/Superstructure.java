@@ -276,7 +276,9 @@ public class Superstructure {
                     CrateState.SCORE_L3_LEFT, applyLater(CrateState.PRE_L3),
                     CrateState.SCORE_L3_RIGHT, applyLater(CrateState.PRE_L3),
                     CrateState.SCORE_L4_LEFT, applyLater(CrateState.PRE_L4),
-                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.PRE_L4)
+                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.PRE_L4),
+                    CrateState.EJECT_CRATE_LEFT, () -> applyCrateStateGrabberOnly(CrateState.HOME),
+                    CrateState.EJECT_CRATE_RIGHT, () -> applyCrateStateGrabberOnly(CrateState.HOME)
                 ),
                 Commands::none,
                 crateState

@@ -130,6 +130,9 @@ public class RobotContainer {
             m_drum
         );
 
+        registerNamedCommands();
+        m_drive.configureAutoBuilder();
+
         teleopDriveCommand = new TeleopDriveCommand(
             m_drive,
             () -> -m_driverController.getLeftY(),
@@ -261,7 +264,7 @@ public class RobotContainer {
             .onFalse(m_leftGrabber.stop());
 
         // Run left grabber out
-        m_operatorController.x()
+        m_operatorController.y()
             .onTrue(m_superstructure.manualCrateState())
             .whileTrue(m_leftGrabber.runVoltage(-LeftGrabberConstants.kIntakeVolts))
             .onFalse(m_leftGrabber.stop());

@@ -26,4 +26,9 @@ public class ElevatorIODisabled implements ElevatorIO {
         this.setVoltage(0);
     }
 
+    @Override
+    public void zero() {
+        this.targetPosition = 0;
+    }
+
 }

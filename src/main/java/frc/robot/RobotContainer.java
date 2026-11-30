@@ -12,7 +12,6 @@ import frc.robot.Constants.CANConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.Constants.SystemConstants;
 import frc.robot.Constants.SystemConstants.RobotMode;
-import frc.robot.commands.PickleballCommands;
 import frc.robot.commands.drive.TeleopDriveCommand;
 import frc.robot.subsystems.Elastic;
 import frc.robot.subsystems.Superstructure;
@@ -44,6 +43,7 @@ import lib.vision.VisionLocalizationSystem;
 
 import com.ctre.phoenix6.CANBus.CANBusStatus;
 
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.Threads;
@@ -51,6 +51,7 @@ import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -142,6 +143,8 @@ public class RobotContainer {
         configureDriverBindings();
 
         configureOperatorBindings();
+
+        configureTestBindings();
     }
 
     /** Use this method to define bindings that are not tied to a specific controller */
@@ -156,27 +159,107 @@ public class RobotContainer {
     /** Bind triggers on driver controller to commands */
     private void configureDriverBindings() {
         m_drive.setDefaultCommand(teleopDriveCommand);
+        var factory = m_superstructure.getCommandFactory();
 
-        // How to pick the binding type:
-        //   whileTrue -> runs while the button is held, stops when released (grabbers, pickleball, brake)
-        //   onTrue    -> runs once when the button is pressed (elevator levels, reset gyro)
+        // Brake: L3 or R3 (held)
+        m_driverController.L3().or(m_driverController.R3())
+            .whileTrue(teleopDriveCommand.applySwerveBrake());
 
-        // Brake: L3 or R3                       -> teleopDriveCommand.applySwerveBrake()   (whileTrue)
-        // Reset gyro: Options                    -> Commands.runOnce(() -> m_drive.resetHeading())   (onTrue)
-        // Grabber intake/outtake left: L2 / L1   -> m_leftGrabber.intake() / m_leftGrabber.outtake()   (whileTrue)
-        // Grabber intake/outtake right: R2 / R1  -> m_rightGrabber.intake() / m_rightGrabber.outtake()   (whileTrue)
-        // Pickleball shooter: D-pad up           -> PickleballCommands.shoot(m_drum, m_indexer)   (whileTrue)
-        // Pickleball intake: D-pad down          -> m_pickleballIntake.intake()   (whileTrue)
-        // Elevator levels 1-4: Cross / Circle / Square / Triangle -> m_elevator.goToLevel(1) ... goToLevel(4)   (onTrue)
+        // Reset gyro: Options
+        m_driverController.options()
+            .onTrue(Commands.runOnce(() -> m_drive.resetHeading()));
+
+        // Grabber intake left / right: L2 / R2 (held)
+        m_driverController.L2()
+            .onTrue(factory.intakeCrateLeft())
+            .onFalse(factory.endIntakeCrateLeft());
+        m_driverController.R2()
+            .onTrue(factory.intakeCrateRight())
+            .onFalse(factory.endIntakeCrateRight());
+
+        // Grabber outtake (score) left / right: L1 / R1 (held)
+        m_driverController.L1()
+            .onTrue(factory.scoreCrateLeft())
+            .onFalse(factory.endScoreCrate());
+        m_driverController.R1()
+            .onTrue(factory.scoreCrateRight())
+            .onFalse(factory.endScoreCrate());
+
+        // Pickleball shooter: D-pad up (held)
+        m_driverController.povUp()
+            .onTrue(factory.runPickleballShootSequence())
+            .onFalse(factory.idleBalls());
+
+        // Pickleball intake: D-pad down (held)
+        m_driverController.povDown()
+            .onTrue(factory.intakeBalls())
+            .onFalse(factory.idleBalls());
+
+        // Elevator levels 1-4: Cross / Circle / Square / Triangle
+        m_driverController.cross().onTrue(factory.preL1());
+        m_driverController.circle().onTrue(factory.preL2());
+        m_driverController.square().onTrue(factory.preL3());
+        m_driverController.triangle().onTrue(factory.preL4());
     }
 
     /** Bind triggers on operator controller to commands */
     private void configureOperatorBindings() {
-        // Pickleball shooter backwards: D-pad up  -> PickleballCommands.shootBackwards(m_drum, m_indexer)   (whileTrue)
-        // Pickleball intake backwards: D-pad down -> m_pickleballIntake.reverse()   (whileTrue)
-        // Elevator increment up: right stick up   -> m_elevator.incrementUp()   (onTrue)
-        //     Stick up is negative Y, so the trigger is: new Trigger(() -> m_operatorController.getRightY() < -0.5)
-        // Elevator increment down: right stick click -> m_elevator.incrementDown()   (onTrue)
+        var factory = m_superstructure.getCommandFactory();
+
+        // Pickleball shooter backwards: D-pad up (held)
+        m_operatorController.povUp()
+            .onTrue(factory.clearBallsFromFlywheel())
+            .onFalse(factory.idleBalls());
+
+        // Pickleball intake backwards: D-pad down (held). Reverses the intake, indexer and flywheel together.
+        m_operatorController.povDown()
+            .onTrue(factory.reverseAllBallMotors())
+            .onFalse(factory.idleBalls());
+
+        // Elevator increment up: right stick pushed up (stick up is negative Y)
+        new Trigger(() -> m_operatorController.getRightY() < -OIConstants.kStickTriggerThreshold)
+            .onTrue(m_elevator.incrementUp());
+
+        // Elevator increment down: right stick click
+        m_operatorController.rightStick()
+            .onTrue(m_elevator.incrementDown());
+
+        // Re-zero the elevator encoder: Back. Only press with the carriage on the bottom stop!
+        m_operatorController.back()
+            .onTrue(m_elevator.zero());
+    }
+
+    /**
+     * Test-mode only bindings on the operator controller, for SysId characterization.
+     * Run each routine once, in this order, then load the log into SysId.
+     * A / B = quasistatic forward / reverse, X / Y = dynamic forward / reverse.
+     * Hold LB to run the drum's routines instead of the elevator's.
+     * Releasing the button stops the routine.
+     */
+    private void configureTestBindings() {
+        Trigger test = new Trigger(DriverStation::isTest);
+        Trigger drum = m_operatorController.leftBumper();
+        Trigger elevator = drum.negate();
+
+        test.and(elevator).and(m_operatorController.a()).whileTrue(m_elevator.sysIdQuasistatic(Direction.kForward));
+        test.and(elevator).and(m_operatorController.b()).whileTrue(m_elevator.sysIdQuasistatic(Direction.kReverse));
+        test.and(elevator).and(m_operatorController.x()).whileTrue(m_elevator.sysIdDynamic(Direction.kForward));
+        test.and(elevator).and(m_operatorController.y()).whileTrue(m_elevator.sysIdDynamic(Direction.kReverse));
+
+        test.and(drum).and(m_operatorController.a()).whileTrue(m_drum.sysIdQuasistatic(Direction.kForward));
+        test.and(drum).and(m_operatorController.b()).whileTrue(m_drum.sysIdQuasistatic(Direction.kReverse));
+        test.and(drum).and(m_operatorController.x()).whileTrue(m_drum.sysIdDynamic(Direction.kForward));
+        test.and(drum).and(m_operatorController.y()).whileTrue(m_drum.sysIdDynamic(Direction.kReverse));
+    }
+
+    /** Called from Robot.disabledInit. Stops every mechanism so nothing restarts on enable. */
+    public void onDisable() {
+        m_superstructure.stopAll();
+    }
+
+    /** Called when the robot is enabled (auto, teleop or test) */
+    public void onEnable() {
+        m_superstructure.onEnable();
     }
 
     /**

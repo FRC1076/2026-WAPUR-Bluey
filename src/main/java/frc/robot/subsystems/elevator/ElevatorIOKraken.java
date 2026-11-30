@@ -134,4 +134,9 @@ public class ElevatorIOKraken implements ElevatorIO {
     public void stop(){
         setVoltage(0);
     }
+
+    @Override
+    public void zero(){
+        m_motor.setPosition(0);
+    }
 }

@@ -18,6 +18,8 @@ public interface ElevatorIO {
     public abstract void setVoltage(double volts);
     public abstract void setPosition(double positionMeters);
     public abstract void stop();
+    /** Tells the encoder that the carriage is at 0 (the bottom stop) right now */
+    public abstract void zero();
     public default void simulationPeriodic() {}
 
 }

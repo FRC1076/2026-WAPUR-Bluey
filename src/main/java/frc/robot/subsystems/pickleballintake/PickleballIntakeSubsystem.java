@@ -46,16 +46,21 @@ public class PickleballIntakeSubsystem extends SubsystemBase {
 
     /** Runs the intake inward while held, and stops it when released */
     public Command intake() {
-        return applyVoltage(PickleballIntakeConstants.kIntakeVolts);
+        return runVoltage(PickleballIntakeConstants.kIntakeVolts);
     }
 
     /** Runs the intake backwards while held, and stops it when released */
     public Command reverse() {
-        return applyVoltage(PickleballIntakeConstants.kReverseVolts);
+        return runVoltage(PickleballIntakeConstants.kReverseVolts);
     }
 
     /** Stops the intake */
     public Command stop() {
         return runOnce(() -> io.runVolts(0.0));
+    }
+
+    /** Cuts power right away. Not a command, so it also works while disabled. */
+    public void stopNow() {
+        io.runVolts(0.0);
     }
 }

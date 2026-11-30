@@ -115,6 +115,29 @@ public class Superstructure {
         return Commands.runOnce(() -> m_superState.setBallState(state));
     }
 
+    /**
+     * Cuts power to every mechanism and resets the super state to HOME / IDLE.
+     * Phoenix 6 keeps re-sending the last request, so without this a mechanism
+     * that was running when the robot was disabled starts again on enable.
+     * Call from disabledInit (it is not a command, so it works while disabled).
+     */
+    public void stopAll() {
+        m_elevator.stopNow();
+        m_leftGrabber.stopNow();
+        m_rightGrabber.stopNow();
+        m_pickleballIntake.stopNow();
+        m_indexer.stopNow();
+        m_flywheel.stopNow();
+
+        m_superState.setCrateState(CrateState.HOME);
+        m_superState.setBallState(BallState.IDLE);
+    }
+
+    /** Call when the robot is enabled, so the elevator's target starts where it actually is. */
+    public void onEnable() {
+        m_elevator.setTargetToCurrentPosition();
+    }
+
     /** Apply the passed in state to the elevator and both grabber sides, all at the same time. */
     public Command applyCrateStateAllParallel(CrateState state) {
         return Commands.parallel(
@@ -331,7 +354,7 @@ public class Superstructure {
             return m_superstructure.applyBallStateAllParallel(BallState.REVERSE_ALL);
         }
 
-        /** Spin the flywheel up to max speed */
+        /** Spin the flywheel up to shooting speed */
         public Command spinUpFlywheel() {
             return m_superstructure.applyBallStateAllParallel(BallState.SPINUP);
         }
@@ -350,7 +373,9 @@ public class Superstructure {
                 Commands.waitUntil(() -> m_flywheel.getCurrentAmps() > DrumConstants.kClearedCurrentAmps)
                     .withTimeout(DrumConstants.kMaxClearSeconds - DrumConstants.kMinClearSeconds),
                 spinUpFlywheel(),
-                Commands.waitUntil(() -> m_flywheel.atSetpoint()),
+                // Feed anyway after kMaxSpinUpSeconds so the sequence can't hang if the drum never gets to speed
+                Commands.waitUntil(() -> m_flywheel.atSetpoint())
+                    .withTimeout(DrumConstants.kMaxSpinUpSeconds),
                 shootBalls()
             );
         }

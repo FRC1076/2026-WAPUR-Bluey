@@ -133,6 +133,11 @@ public class DrumSubsystem extends SubsystemBase {
         return startEnd(() -> io.setVoltage(DrumConstants.kReverseVolts), () -> io.setVoltage(0));
     }
 
+    /** Cuts power right away. Not a command, so it also works while disabled. */
+    public void stopNow() {
+        io.setVoltage(0);
+    }
+
     /** Stop the drum */
     public Command stop() {
         return applyVoltage(0);

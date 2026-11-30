@@ -118,6 +118,31 @@ public class ElevatorSubsystem extends SubsystemBase{
         return applyVoltage(0);
     }
 
+    /** Cuts power right away. Not a command, so it also works while disabled. */
+    public void stopNow() {
+        io.stop();
+    }
+
+    /** Makes the elevator's target wherever the carriage is now (without moving it) */
+    public void setTargetToCurrentPosition() {
+        m_targetMeters = inputs.positionMeters;
+    }
+
+    /**
+     * Re-zeros the encoder. Only use this with the carriage resting on the bottom stop!
+     * Works while disabled.
+     */
+    public Command zero() {
+        return Commands.runOnce(
+            () -> {
+                io.zero();
+                io.stop();
+                m_targetMeters = 0;
+            },
+            this
+        ).ignoringDisable(true);
+    }
+
     public Command sysIdQuasistatic(Direction direction) {
         return sysId.quasistatic(direction);
     }

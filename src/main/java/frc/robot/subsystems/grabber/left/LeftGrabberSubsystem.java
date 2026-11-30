@@ -60,6 +60,11 @@ public class LeftGrabberSubsystem extends SubsystemBase {
         return runVoltage(GrabberConstants.kOuttakeVolts);
     }
 
+    /** Cuts power right away. Not a command, so it also works while disabled. */
+    public void stopNow() {
+        io.runVolts(0.0);
+    }
+
     /** Stops the grabber's motor */
     public Command stop() {
         return runOnce(() -> io.runVolts(0.0));

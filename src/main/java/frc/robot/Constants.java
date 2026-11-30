@@ -26,6 +26,7 @@ public final class Constants {
     public static class OIConstants {
         public static final int kDriverControllerPort = 0;
         public static final int kOperatorControllerPort = 1;
+        public static final double kStickTriggerThreshold = 0.5; // how far a stick must be pushed to count as a button press
     }
 
     public static class SystemConstants {
@@ -68,7 +69,7 @@ public final class Constants {
 
     public static class CANConstants {
         public static final CANBus kRioBus = new CANBus("rio");
-        public static final CANBus kCANivoreBus = new CANBus("Default Name");
+        public static final CANBus kCANivoreBus = new CANBus("Default Name"); // TODO: must match the CANivore's name in Tuner X (also TunerConstants.kCANBus)
 
         public static final int kPdhCanId = 1;
     }

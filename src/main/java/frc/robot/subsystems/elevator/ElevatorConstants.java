@@ -24,8 +24,9 @@ public class ElevatorConstants {
     public static final double kStatorCurrentLimit = 80;
 
     // magic motion, in meters of carriage travel
-    public static final double kCruiseVelocityMetersPerSec = 1000.0; // TODO: tune (fast placeholder so motion magic can move freely)
-    public static final double kAccelerationMetersPerSec2 = 1000.0; // TODO: tune (high placeholder so motion magic can move freely)
+    // Keep these slow until kG and kP are tuned, then raise them
+    public static final double kCruiseVelocityMetersPerSec = 0.5; // TODO: tune
+    public static final double kAccelerationMetersPerSec2 = 1.0; // TODO: tune
     public static final double kJerkMetersPerSec3 = 0; // target jerk (0 = no jerk limit)
 
     // gains in SI units (volts per meter), TODO: tune these values
@@ -45,7 +46,8 @@ public class ElevatorConstants {
 
     // soft limits, in meters
     public static final double kSlackMargin  = 0.1; // leeway in position limits for safety
-    public static final double kForwardPositionLimit = 4.5 - kSlackMargin; // TODO: check max height
+    // Placeholder kept well under any plausible travel. Level heights above this get clamped to it.
+    public static final double kForwardPositionLimit = 0.5; // TODO: measure the real travel, then set this to (max height - kSlackMargin)
     public static final double kBackwardPositionLimit = kSlackMargin;
 
     // level heights, in meters

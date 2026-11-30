@@ -13,7 +13,7 @@ import frc.robot.Constants.CANConstants;
 public class DrumConstants {
     // CAN configs (Kraken X60)
     public static final int kMotorCANId = 51; // TODO: set real CAN ID
-    public static final CANBus kCANBus = CANConstants.kRioBus;
+    public static final CANBus kCANBus = CANConstants.kCANivoreBus;
 
     // Voltage and current limits
     public static final double kMaxVoltage = 12;

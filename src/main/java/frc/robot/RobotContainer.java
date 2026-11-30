@@ -22,12 +22,15 @@ import frc.robot.subsystems.drive.TunerConstants;
 import frc.robot.subsystems.drum.DrumIODisabled;
 import frc.robot.subsystems.drum.DrumIOKraken;
 import frc.robot.subsystems.drum.DrumSubsystem;
+import frc.robot.subsystems.elevator.ElevatorConstants;
 import frc.robot.subsystems.elevator.ElevatorIODisabled;
 import frc.robot.subsystems.elevator.ElevatorIOKraken;
 import frc.robot.subsystems.elevator.ElevatorSubsystem;
+import frc.robot.subsystems.grabber.left.LeftGrabberConstants;
 import frc.robot.subsystems.grabber.left.LeftGrabberIODisabled;
 import frc.robot.subsystems.grabber.left.LeftGrabberIOKraken;
 import frc.robot.subsystems.grabber.left.LeftGrabberSubsystem;
+import frc.robot.subsystems.grabber.right.RightGrabberConstants;
 import frc.robot.subsystems.grabber.right.RightGrabberIODisabled;
 import frc.robot.subsystems.grabber.right.RightGrabberIOKraken;
 import frc.robot.subsystems.grabber.right.RightGrabberSubsystem;
@@ -206,7 +209,7 @@ public class RobotContainer {
     private void configureOperatorBindings() {
         var factory = m_superstructure.getCommandFactory();
 
-        // Pickleball shooter backwards: D-pad up (held)
+        // Run first step in shooting sequence
         m_operatorController.povUp()
             .onTrue(factory.clearBallsFromFlywheel())
             .onFalse(factory.idleBalls());
@@ -217,16 +220,29 @@ public class RobotContainer {
             .onFalse(factory.idleBalls());
 
         // Elevator increment up: right stick pushed up (stick up is negative Y)
-        new Trigger(() -> m_operatorController.getRightY() < -OIConstants.kStickTriggerThreshold)
-            .onTrue(m_elevator.incrementUp());
-
-        // Elevator increment down: right stick click
-        m_operatorController.rightStick()
-            .onTrue(m_elevator.incrementDown());
+        m_operatorController.rightActive()
+            .whileTrue(m_elevator.runVoltageUnrestricted(() -> (-1 * m_operatorController.getRightY() * ElevatorConstants.kElevatorManualControlVolts) + ElevatorConstants.kG))
+            .onFalse(m_elevator.applyVoltage(ElevatorConstants.kG));
 
         // Re-zero the elevator encoder: Back. Only press with the carriage on the bottom stop!
         m_operatorController.back()
             .onTrue(m_elevator.zero());
+
+        // Run right grabber in
+        m_operatorController.a()
+            .whileTrue(m_rightGrabber.runVoltage(RightGrabberConstants.kIntakeVolts));
+
+        // Run right grabber out
+        m_operatorController.b()
+            .whileTrue(m_rightGrabber.runVoltage(-RightGrabberConstants.kIntakeVolts));
+        
+        // Run left grabber in
+        m_operatorController.x()
+            .whileTrue(m_leftGrabber.runVoltage(LeftGrabberConstants.kIntakeVolts));
+
+        // Run left grabber out
+        m_operatorController.x()
+            .whileTrue(m_leftGrabber.runVoltage(-LeftGrabberConstants.kIntakeVolts));
     }
 
     /**

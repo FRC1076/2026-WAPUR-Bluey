@@ -7,6 +7,7 @@ import static edu.wpi.first.units.Units.Volts;
 import org.littletonrobotics.junction.Logger;
 
 import java.util.Set;
+import java.util.function.DoubleSupplier;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -112,6 +113,11 @@ public class ElevatorSubsystem extends SubsystemBase{
     /** The height the elevator was last told to go to */
     public double getTargetMeters() {
         return m_targetMeters;
+    }
+
+    /** Run the motor at the supplied voltage */
+    public Command runVoltageUnrestricted(DoubleSupplier volts) {
+        return Commands.run(() -> io.setVoltage(volts.getAsDouble()), this);
     }
 
     public Command stop() {

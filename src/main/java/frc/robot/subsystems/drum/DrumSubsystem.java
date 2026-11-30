@@ -152,6 +152,11 @@ public class DrumSubsystem extends SubsystemBase {
         return inputs.velocityRadPerSec;
     }
 
+    /** Torque current of the drum motor. Negative when driving the drum backwards. */
+    public double getCurrentAmps() {
+        return inputs.currentAmps;
+    }
+
     public double getPIDTargetRadPerSec() {
         return inputs.velocityPIDTargetRadPerSec;
     }

@@ -15,6 +15,8 @@ public class RightGrabberConstants {
 
     public static final double kVelocityFilterTimeConstant = 0.0;
 
+    public static final double kIntakeVolts = 6;
+
     /** Gains for velocity control (TalonFX slot 0), in SI units (volts per radian) */
     public static class VelocityControl {
         public static final double kP = 0.0; // TODO: tune these values

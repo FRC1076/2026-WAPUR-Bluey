@@ -33,8 +33,8 @@ public class DriveConstants {
         public static final double FPVClutchRotationFactor = 0.1;
 
         // Capped low for the first drives. Raise to 5.0 (kSpeedAt12Volts is 5.04 m/s, so never above that) once it drives correctly
-        public static final double maxTranslationSpeedMPS = 2.0;
-        public static final double maxRotationSpeedRadPerSec = 8.0; // 5.0 is default
+        public static final double maxTranslationSpeedMPS = Units.feetToMeters(5);
+        public static final double maxRotationSpeedRadPerSec = 5.0; // 5.0 is default
     }
 
     public static class PathPlannerConstants {

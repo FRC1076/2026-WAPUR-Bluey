@@ -45,6 +45,8 @@ public class SuperstructureConstants {
         PRE_L3(kPreL3HeightMeters, 0, 0),
         PRE_L4(kPreL4HeightMeters, 0, 0),
 
+        EJECT_CRATE_LEFT(0, kGrabberScoreVolts, 0),
+        EJECT_CRATE_RIGHT(0, 0, kGrabberScoreVolts),
         SCORE_L1_LEFT(kScoreL1HeightMeters, kGrabberScoreVolts, 0),
         SCORE_L1_RIGHT(kScoreL1HeightMeters, 0, kGrabberScoreVolts),
         SCORE_L2_LEFT(kScoreL2HeightMeters, kGrabberScoreVolts, 0),
@@ -52,7 +54,9 @@ public class SuperstructureConstants {
         SCORE_L3_LEFT(kScoreL3HeightMeters, kGrabberScoreVolts, 0),
         SCORE_L3_RIGHT(kScoreL3HeightMeters, 0, kGrabberScoreVolts),
         SCORE_L4_LEFT(kScoreL4HeightMeters, kGrabberScoreVolts, 0),
-        SCORE_L4_RIGHT(kScoreL4HeightMeters, 0, kGrabberScoreVolts);
+        SCORE_L4_RIGHT(kScoreL4HeightMeters, 0, kGrabberScoreVolts),
+        
+        MANUAL(0, 0, 0);
 
         public final double elevatorHeightMeters;
         public final double leftGrabberVoltage;
@@ -87,7 +91,9 @@ public class SuperstructureConstants {
         /** Runs the intake, indexer, and flywheel all backwards to clear jams */
         REVERSE_ALL(kBallReverseVolts, kIndexReverseVolts, kFlywheelReverseRadPerSec),
         SPINUP(0, 0, kFlywheelShootRadPerSec),
-        SHOOT(kBallIntakeVolts, kIndexForwardVolts, kFlywheelShootRadPerSec);
+        SHOOT(kBallIntakeVolts, kIndexForwardVolts, kFlywheelShootRadPerSec),
+        
+        MANUAL(0, 0, 0);
 
         public final double intakeVoltage;
         public final double indexVoltage;

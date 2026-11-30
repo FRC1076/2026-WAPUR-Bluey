@@ -115,6 +115,16 @@ public class Superstructure {
         return Commands.runOnce(() -> m_superState.setBallState(state));
     }
 
+    /** Set the crate state in Super State to manual. */
+    public Command manualCrateState() {
+        return setCrateState(CrateState.MANUAL);
+    }
+
+    /** Set the crate state in Super State to manual. */
+    public Command manualBallState() {
+        return setBallState(BallState.MANUAL);
+    }
+
     /**
      * Cuts power to every mechanism and resets the super state to HOME / IDLE.
      * Phoenix 6 keeps re-sending the last request, so without this a mechanism
@@ -143,6 +153,15 @@ public class Superstructure {
         return Commands.parallel(
             setCrateState(state),
             m_elevator.applyPosition(state.elevatorHeightMeters),
+            m_leftGrabber.applyVoltage(state.leftGrabberVoltage),
+            m_rightGrabber.applyVoltage(state.rightGrabberVoltage)
+        );
+    }
+
+    /** Apply the passed in state to the grabber only */
+    public Command applyCrateStateGrabberOnly(CrateState state) {
+        return Commands.parallel(
+            setCrateState(state),
             m_leftGrabber.applyVoltage(state.leftGrabberVoltage),
             m_rightGrabber.applyVoltage(state.rightGrabberVoltage)
         );
@@ -229,7 +248,7 @@ public class Superstructure {
                     CrateState.SCORE_L3_RIGHT, applyLater(CrateState.SCORE_L3_LEFT),
                     CrateState.SCORE_L4_RIGHT, applyLater(CrateState.SCORE_L4_LEFT)
                 ),
-                applyLater(CrateState.SCORE_L1_LEFT),
+                () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_LEFT),
                 crateState
             );
 
@@ -244,7 +263,7 @@ public class Superstructure {
                     CrateState.SCORE_L3_LEFT, applyLater(CrateState.SCORE_L3_RIGHT),
                     CrateState.SCORE_L4_LEFT, applyLater(CrateState.SCORE_L4_RIGHT)
                 ),
-                applyLater(CrateState.SCORE_L1_RIGHT),
+                () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_RIGHT),
                 crateState
             );
 
@@ -257,7 +276,9 @@ public class Superstructure {
                     CrateState.SCORE_L3_LEFT, applyLater(CrateState.PRE_L3),
                     CrateState.SCORE_L3_RIGHT, applyLater(CrateState.PRE_L3),
                     CrateState.SCORE_L4_LEFT, applyLater(CrateState.PRE_L4),
-                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.PRE_L4)
+                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.PRE_L4),
+                    CrateState.EJECT_CRATE_LEFT, () -> applyCrateStateGrabberOnly(CrateState.HOME),
+                    CrateState.EJECT_CRATE_RIGHT, () -> applyCrateStateGrabberOnly(CrateState.HOME)
                 ),
                 Commands::none,
                 crateState

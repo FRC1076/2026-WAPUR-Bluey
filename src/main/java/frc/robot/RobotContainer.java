@@ -74,6 +74,7 @@ public class RobotContainer {
     private final DrumSubsystem m_drum;
 
     private final Superstructure m_superstructure;
+    @SuppressWarnings("unused")
     private final SuperstructureVisualizer m_superstructureVisualizer;
 
     private final VisionLocalizationSystem m_vision;

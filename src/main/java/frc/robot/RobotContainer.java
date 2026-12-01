@@ -15,6 +15,7 @@ import frc.robot.Constants.SystemConstants.RobotMode;
 import frc.robot.commands.drive.TeleopDriveCommand;
 import frc.robot.subsystems.Elastic;
 import frc.robot.subsystems.Superstructure;
+import frc.robot.subsystems.SuperstructureVisualizer;
 import frc.robot.subsystems.drive.DriveIOHardware;
 import frc.robot.subsystems.drive.DriveIOSim;
 import frc.robot.subsystems.drive.DriveSubsystem;
@@ -73,6 +74,7 @@ public class RobotContainer {
     private final DrumSubsystem m_drum;
 
     private final Superstructure m_superstructure;
+    private final SuperstructureVisualizer m_superstructureVisualizer;
 
     private final VisionLocalizationSystem m_vision;
 
@@ -129,6 +131,9 @@ public class RobotContainer {
             m_indexer,
             m_drum
         );
+
+        // Logs the poses that animate the AdvantageScope 3D robot model
+        m_superstructureVisualizer = new SuperstructureVisualizer(m_elevator);
 
         registerNamedCommands();
         m_drive.configureAutoBuilder();

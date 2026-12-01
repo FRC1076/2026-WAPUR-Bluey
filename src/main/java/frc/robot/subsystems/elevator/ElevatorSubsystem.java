@@ -52,6 +52,11 @@ public class ElevatorSubsystem extends SubsystemBase{
         Logger.recordOutput("Elevator/TargetMeters", m_targetMeters);
     }
 
+    @Override
+    public void simulationPeriodic() {
+        io.simulationPeriodic();
+    }
+
     public double getPosition() {
         return inputs.positionMeters;
     }

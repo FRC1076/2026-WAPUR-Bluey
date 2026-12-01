@@ -79,7 +79,10 @@ public class SuperstructureConstants {
     public static final double kIndexForwardVolts = IndexerConstants.kIndexVolts;
     public static final double kIndexReverseVolts = IndexerConstants.kReverseVolts;
     public static final double kFlywheelShootRadPerSec = DrumConstants.kShootVelocityRadPerSec;
-    public static final double kFlywheelReverseRadPerSec = -100; // TODO: tune this value
+    public static final double kFlywheelReverseRadPerSec = -300; // TODO: tune this value
+
+    public static final double kClearFlywheelSeconds = 2;
+    public static final double kMaxSpinUpTimeSeconds = 2;
 
     public static enum BallState {
         /** list of all possible ball states and their inputs: intake, indexer, flywheel */

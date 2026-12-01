@@ -38,7 +38,7 @@ public class IndexerConstants {
 
     // Preset voltages
     public static final double kIndexVolts = 6; // TODO: tune this value
-    public static final double kReverseVolts = -4; // TODO: tune this value
+    public static final double kReverseVolts = -8; // TODO: tune this value
 
     // FOC
     public static final boolean kUseFOC = true;

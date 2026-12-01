@@ -13,7 +13,6 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.SuperstructureConstants.BallState;
 import frc.robot.subsystems.SuperstructureConstants.CrateState;
-import frc.robot.subsystems.drum.DrumConstants;
 import frc.robot.subsystems.drum.DrumSubsystem;
 import frc.robot.subsystems.elevator.ElevatorSubsystem;
 import frc.robot.subsystems.grabber.left.LeftGrabberSubsystem;
@@ -388,15 +387,10 @@ public class Superstructure {
         public Command runPickleballShootSequence() {
             return Commands.sequence(
                 clearBallsFromFlywheel(),
-                // The current reads near zero before the motor starts pulling, so don't check it right away
-                Commands.waitSeconds(DrumConstants.kMinClearSeconds),
-                // Reverse current is negative, so it rises toward zero once the balls are out
-                Commands.waitUntil(() -> m_flywheel.getCurrentAmps() > DrumConstants.kClearedCurrentAmps)
-                    .withTimeout(DrumConstants.kMaxClearSeconds - DrumConstants.kMinClearSeconds),
+                Commands.waitSeconds(SuperstructureConstants.kClearFlywheelSeconds),
                 spinUpFlywheel(),
-                // Feed anyway after kMaxSpinUpSeconds so the sequence can't hang if the drum never gets to speed
                 Commands.waitUntil(() -> m_flywheel.atSetpoint())
-                    .withTimeout(DrumConstants.kMaxSpinUpSeconds),
+                    .withTimeout(SuperstructureConstants.kMaxSpinUpTimeSeconds),
                 shootBalls()
             );
         }

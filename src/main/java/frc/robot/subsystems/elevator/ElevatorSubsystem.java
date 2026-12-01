@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.function.DoubleSupplier;
 
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -81,23 +80,6 @@ public class ElevatorSubsystem extends SubsystemBase{
             },
             this
         );
-    }
-
-    /** Sends the elevator to a scoring level (1-4) */
-    public Command goToLevel(int level) {
-        double height = switch (level) {
-            case 1 -> ElevatorConstants.kLevel1HeightMeters;
-            case 2 -> ElevatorConstants.kLevel2HeightMeters;
-            case 3 -> ElevatorConstants.kLevel3HeightMeters;
-            case 4 -> ElevatorConstants.kLevel4HeightMeters;
-            default -> ElevatorConstants.kLevel1HeightMeters;
-        };
-
-        if (level > 4 || level < 1) {
-            DriverStation.reportError("Tried to set the elevator to an invalid level. Applying level one instead.", true);
-        }
-
-        return applyPosition(height);
     }
 
     /** Moves the elevator target up by one increment */

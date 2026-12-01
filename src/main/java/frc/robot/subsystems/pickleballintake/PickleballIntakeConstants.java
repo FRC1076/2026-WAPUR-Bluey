@@ -26,7 +26,7 @@ public class PickleballIntakeConstants {
     public static final double kStatorCurrentLimit = 80;
 
     public static final double kGearRatio = 1;
-    public static final InvertedValue kInvertedValue = InvertedValue.CounterClockwise_Positive;
+    public static final InvertedValue kInvertedValue = InvertedValue.Clockwise_Positive;
     public static final NeutralModeValue kNeutralMode = NeutralModeValue.Brake;
 
     public static final boolean kUseFOC = true;

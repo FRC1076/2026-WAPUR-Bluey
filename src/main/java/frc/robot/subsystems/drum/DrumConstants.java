@@ -27,7 +27,7 @@ public class DrumConstants {
     public static final double kGearRatio = 1; // TODO: confirm gear ratio
 
     // Closed-loop (VelocityTorqueCurrentFOC, so output units are amps)
-    public static final double kP = 0; // TODO: tune this value
+    public static final double kP = 1; // TODO: tune this value
     public static final double kI = 0;
     public static final double kD = 0; // TODO: tune this value
     public static final double kS = 0; // TODO: tune this value

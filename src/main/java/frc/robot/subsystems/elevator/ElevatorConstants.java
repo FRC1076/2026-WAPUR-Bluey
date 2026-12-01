@@ -16,7 +16,7 @@ public class ElevatorConstants {
     public static final double kPeakReverseVoltage = -12;
 
     // values
-    public static final InvertedValue kInverted = InvertedValue.Clockwise_Positive; // depends on orientation
+    public static final InvertedValue kInverted = InvertedValue.CounterClockwise_Positive; // depends on orientation
     public static final NeutralModeValue kNeutralMode = NeutralModeValue.Brake; // Stop the elevator from falling upon disable
 
     // current limits
@@ -30,13 +30,13 @@ public class ElevatorConstants {
     public static final double kJerkMetersPerSec3 = 0; // target jerk (0 = no jerk limit)
 
     // gains in SI units (volts per meter), TODO: tune these values
-    public static final double kP = 0;
+    public static final double kP = 40;
     public static final double kI = 0;
-    public static final double kD = 0;
-    public static final double kS = 0;
-    public static final double kG = 0;
-    public static final double kV = 0;
-    public static final double kA = 0;
+    public static final double kD = 1;
+    public static final double kS = 0.10;
+    public static final double kG = 0.4;
+    public static final double kV = 4.33;
+    public static final double kA = 0.11;
 
     // cascade elevator calculations
     public static final double kSensorToMechanismRatio = 5; // TODO: check this value
@@ -45,16 +45,10 @@ public class ElevatorConstants {
     public static final double kMetersPerDrumRotation = kDrumPitchDiameter * Math.PI * kStages;
 
     // soft limits, in meters
-    public static final double kSlackMargin  = 0.1; // leeway in position limits for safety
+    public static final double kSlackMargin = 0; // leeway in position limits for safety
     // Placeholder kept well under any plausible travel. Level heights above this get clamped to it.
-    public static final double kForwardPositionLimit = 0.5; // TODO: measure the real travel, then set this to (max height - kSlackMargin)
+    public static final double kForwardPositionLimit = 2; // TODO: measure the real travel, then set this to (max height - kSlackMargin)
     public static final double kBackwardPositionLimit = kSlackMargin;
-
-    // level heights, in meters
-    public static final double kLevel1HeightMeters = 0.2; // TODO: measure real level 1 height
-    public static final double kLevel2HeightMeters = 1.0; // TODO: measure real level 2 height
-    public static final double kLevel3HeightMeters = 2.0; // TODO: measure real level 3 height
-    public static final double kLevel4HeightMeters = 3.0; // TODO: measure real level 4 height
 
     // how far one increment up/down moves the elevator, in meters
     public static final double kIncrementMeters = 0.05; // TODO: tune

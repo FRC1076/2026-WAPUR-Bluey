@@ -5,23 +5,22 @@
 package frc.robot.subsystems;
 
 import frc.robot.subsystems.drum.DrumConstants;
-import frc.robot.subsystems.elevator.ElevatorConstants;
 import frc.robot.subsystems.grabber.GrabberConstants;
 import frc.robot.subsystems.indexer.IndexerConstants;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeConstants;
 
 public class SuperstructureConstants {
     // Elevator heights for the crate states, in meters
-    public static final double kHomeHeightMeters = ElevatorConstants.kBackwardPositionLimit;
-    public static final double kIntakeHeightMeters = ElevatorConstants.kBackwardPositionLimit; // TODO: measure real intake height
+    public static final double kHomeHeightMeters = 0.12;
+    public static final double kIntakeHeightMeters = 0.055; // TODO: measure real intake height
 
-    public static final double kPreL1HeightMeters = ElevatorConstants.kLevel1HeightMeters;
-    public static final double kPreL2HeightMeters = ElevatorConstants.kLevel2HeightMeters;
-    public static final double kPreL3HeightMeters = ElevatorConstants.kLevel3HeightMeters;
-    public static final double kPreL4HeightMeters = ElevatorConstants.kLevel4HeightMeters;
+    public static final double kPreL1HeightMeters = 0.05;
+    public static final double kPreL2HeightMeters = 0.58;
+    public static final double kPreL3HeightMeters = 0.8;
+    public static final double kPreL4HeightMeters = 1.1;
 
     // Because of how the grabber is designed, we score slightly below the pre-scoring height
-    public static final double kScoreDropMeters = 0.05; // TODO: tune this value
+    public static final double kScoreDropMeters = Math.PI - 3; // TODO: tune this value
 
     public static final double kScoreL1HeightMeters = kPreL1HeightMeters - kScoreDropMeters;
     public static final double kScoreL2HeightMeters = kPreL2HeightMeters - kScoreDropMeters;

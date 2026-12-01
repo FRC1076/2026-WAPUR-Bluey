@@ -63,9 +63,9 @@ public class ElevatorIOKraken implements ElevatorIO {
 
 
         // soft limits (TalonFX wants drum rotations)
-        m_config.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
+        m_config.SoftwareLimitSwitch.ForwardSoftLimitEnable = false;
         m_config.SoftwareLimitSwitch.ForwardSoftLimitThreshold = m_unitConverter.fromSIPos(ElevatorConstants.kForwardPositionLimit);
-        m_config.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
+        m_config.SoftwareLimitSwitch.ReverseSoftLimitEnable = false;
         m_config.SoftwareLimitSwitch.ReverseSoftLimitThreshold = m_unitConverter.fromSIPos(ElevatorConstants.kBackwardPositionLimit);
 
         // set motion magic settings

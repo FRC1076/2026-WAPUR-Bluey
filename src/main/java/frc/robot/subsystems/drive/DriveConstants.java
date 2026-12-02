@@ -9,6 +9,7 @@ import com.pathplanner.lib.path.PathConstraints;
 
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.interpolation.InterpolatingDoubleTreeMap;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.math.trajectory.TrapezoidProfile.Constraints;
@@ -35,6 +36,20 @@ public class DriveConstants {
         // Capped low for the first drives. Raise to 5.0 (kSpeedAt12Volts is 5.04 m/s, so never above that) once it drives correctly
         public static final double maxTranslationSpeedMPS = Units.feetToMeters(5);
         public static final double maxRotationSpeedRadPerSec = 5.0; // 5.0 is default
+
+        /** Maps an elevator height from the bottom in meters to a maximum safe translation acceleration in m/s/s */
+        public static final InterpolatingDoubleTreeMap elevatorAccelerationMap = new InterpolatingDoubleTreeMap();
+        static {
+            // Values estimated by Claude. They work on a lot of assumptions so it would be best if they were updated
+            elevatorAccelerationMap.put(0.25, 7.4);
+            elevatorAccelerationMap.put(0.50, 4.2);
+            elevatorAccelerationMap.put(0.75, 3.6);
+            elevatorAccelerationMap.put(1.00, 3.1);
+            elevatorAccelerationMap.put(1.25, 2.8);
+            elevatorAccelerationMap.put(1.50, 2.5);
+            elevatorAccelerationMap.put(1.75, 2.2);
+            elevatorAccelerationMap.put(2.00, 2.0);
+        }
     }
 
     public static class PathPlannerConstants {

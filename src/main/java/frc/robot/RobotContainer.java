@@ -16,6 +16,7 @@ import frc.robot.commands.drive.TeleopDriveCommand;
 import frc.robot.subsystems.Elastic;
 import frc.robot.subsystems.Superstructure;
 import frc.robot.subsystems.SuperstructureVisualizer;
+import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.drive.DriveIOHardware;
 import frc.robot.subsystems.drive.DriveIOSim;
 import frc.robot.subsystems.drive.DriveSubsystem;
@@ -41,6 +42,7 @@ import frc.robot.subsystems.indexer.IndexerSubsystem;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeIODisabled;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeIOKraken;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeSubsystem;
+import lib.control.DynamicSlewRateLimiter2d;
 import lib.hardware.hid.SamuraiPS5Controller;
 import lib.hardware.hid.SamuraiXboxController;
 import lib.vision.VisionLocalizationSystem;
@@ -83,6 +85,7 @@ public class RobotContainer {
 
     // Command for the driver
     private final TeleopDriveCommand teleopDriveCommand;
+    private final DynamicSlewRateLimiter2d driveSlewRateLimiter;
 
     // Controllers
     private final SamuraiPS5Controller m_driverController =
@@ -139,10 +142,15 @@ public class RobotContainer {
         registerNamedCommands();
         m_drive.configureAutoBuilder();
 
+        driveSlewRateLimiter = new DynamicSlewRateLimiter2d(
+            () -> DriveConstants.DriverControlConstants.elevatorAccelerationMap.get(m_elevator.getPosition()), 
+            0
+        );
+
         teleopDriveCommand = new TeleopDriveCommand(
             m_drive,
-            () -> -m_driverController.getLeftY(),
-            () -> -m_driverController.getLeftX(),
+            () -> driveSlewRateLimiter.calculateY(-m_driverController.getLeftX(), -m_driverController.getLeftY()),
+            () -> driveSlewRateLimiter.calculateX(-m_driverController.getLeftX(), -m_driverController.getLeftY()),
             () -> -m_driverController.getRightX()
         );
 

@@ -1,0 +1,19 @@
+{
+  "name": "WAPUR 2025",
+  "isFTC": false,
+  "coordinateSystem": "wall-blue",
+  "rotations": [],
+  "widthInches": 648,
+  "heightInches": 216,
+  "defaultOrigin": "auto",
+  "driverStations": [
+    [-8.2296, -1.8288],
+    [-8.2296, 0],
+    [-8.2296, 1.8288],
+    [8.2296, -1.8288],
+    [8.2296, 0],
+    [8.2296, 1.8288]
+  ],
+  "gamePieces": [],
+  "aprilTags": []
+}

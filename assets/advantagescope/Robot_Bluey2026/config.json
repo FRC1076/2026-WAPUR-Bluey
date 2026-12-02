@@ -1,0 +1,63 @@
+{
+  "name": "Bluey (WAPUR 2026)",
+  "isFTC": false,
+  "disableSimplification": false,
+  "rotations": [],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cameras": [
+    {
+      "name": "driver_cam",
+      "rotations": [
+        {
+          "axis": "x",
+          "degrees": 0.0
+        },
+        {
+          "axis": "y",
+          "degrees": 15.0000362
+        },
+        {
+          "axis": "z",
+          "degrees": 90.0
+        }
+      ],
+      "position": [
+        2.147e-06,
+        0.335244877,
+        0.463320248
+      ],
+      "resolution": [
+        1280,
+        800
+      ],
+      "fov": 75.633969179
+    }
+  ],
+  "components": [
+    {
+      "zeroedRotations": [
+        {
+          "axis": "x",
+          "degrees": 5.842e-05
+        },
+        {
+          "axis": "y",
+          "degrees": 0.0
+        },
+        {
+          "axis": "z",
+          "degrees": 0.000210459
+        }
+      ],
+      "zeroedPosition": [
+        -0.050800915,
+        -0.152401204,
+        -0.09524899
+      ]
+    }
+  ]
+}

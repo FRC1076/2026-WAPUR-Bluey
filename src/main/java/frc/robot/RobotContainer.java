@@ -24,8 +24,8 @@ import frc.robot.subsystems.drum.DrumIODisabled;
 import frc.robot.subsystems.drum.DrumIOKraken;
 import frc.robot.subsystems.drum.DrumSubsystem;
 import frc.robot.subsystems.elevator.ElevatorConstants;
-import frc.robot.subsystems.elevator.ElevatorIODisabled;
 import frc.robot.subsystems.elevator.ElevatorIOKraken;
+import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.ElevatorSubsystem;
 import frc.robot.subsystems.grabber.left.LeftGrabberConstants;
 import frc.robot.subsystems.grabber.left.LeftGrabberIODisabled;
@@ -117,7 +117,7 @@ public class RobotContainer {
             );
             m_leftGrabber = new LeftGrabberSubsystem(new LeftGrabberIODisabled());
             m_rightGrabber = new RightGrabberSubsystem(new RightGrabberIODisabled());
-            m_elevator = new ElevatorSubsystem(new ElevatorIODisabled());
+            m_elevator = new ElevatorSubsystem(new ElevatorIOSim());
             m_pickleballIntake = new PickleballIntakeSubsystem(new PickleballIntakeIODisabled());
             m_indexer = new IndexerSubsystem(new IndexerIODisabled());
             m_drum = new DrumSubsystem(new DrumIODisabled());

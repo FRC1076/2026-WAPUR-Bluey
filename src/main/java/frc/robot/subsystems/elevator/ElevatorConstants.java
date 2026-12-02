@@ -53,5 +53,10 @@ public class ElevatorConstants {
     // how far one increment up/down moves the elevator, in meters
     public static final double kIncrementMeters = 0.05; // TODO: tune
 
-    public static final double kElevatorManualControlVolts = 3.0; 
+    public static final double kElevatorManualControlVolts = 3.0;
+
+    // simulation only (used by ElevatorIOSim)
+    // TODO: weigh the real carriage. 5.4 kg is the mass at which kG above exactly cancels gravity for this
+    // drum and gearing. (kA above would imply ~14.6 kg, so one of kG / kA needs re-tuning on the real robot.)
+    public static final double kSimCarriageMassKg = 5.4;
 }

@@ -25,8 +25,8 @@ public class ElevatorConstants {
 
     // magic motion, in meters of carriage travel
     // Keep these slow until kG and kP are tuned, then raise them
-    public static final double kCruiseVelocityMetersPerSec = 999; // TODO: tune
-    public static final double kAccelerationMetersPerSec2 = 999; // TODO: tune
+    public static final double kCruiseVelocityMetersPerSec = 1; // TODO: tune
+    public static final double kAccelerationMetersPerSec2 = 1; // TODO: tune
     public static final double kJerkMetersPerSec3 = 0; // target jerk (0 = no jerk limit)
 
     // gains in SI units (volts per meter), TODO: tune these values

@@ -200,10 +200,10 @@ public class RobotContainer {
         // Grabber outtake (score) left / right: L1 / R1 (held)
         m_driverController.L1()
             .onTrue(commandFactory.scoreCrateLeft())
-            .onFalse(commandFactory.endScoreCrate());
+            .onFalse(commandFactory.endScoreLeftCrate());
         m_driverController.R1()
             .onTrue(commandFactory.scoreCrateRight())
-            .onFalse(commandFactory.endScoreCrate());
+            .onFalse(commandFactory.endScoreRightCrate());
 
         // Pickleball shooter: D-pad up (held)
         m_driverController.povUp()

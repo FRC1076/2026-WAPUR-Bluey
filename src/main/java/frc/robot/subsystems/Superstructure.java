@@ -189,7 +189,8 @@ public class Superstructure {
         private final SelectWithFallbackCommandFactory<CrateState> m_endIntakeRightFactory;
         private final SelectWithFallbackCommandFactory<CrateState> m_scoreLeftFactory;
         private final SelectWithFallbackCommandFactory<CrateState> m_scoreRightFactory;
-        private final SelectWithFallbackCommandFactory<CrateState> m_endScoreFactory;
+        private final SelectWithFallbackCommandFactory<CrateState> m_endScoreLeftFactory;
+        private final SelectWithFallbackCommandFactory<CrateState> m_endScoreRightFactory;
 
         public SuperstructureCommandFactory(Superstructure superstructure) {
             this.m_superstructure = superstructure;
@@ -242,10 +243,12 @@ public class Superstructure {
                     CrateState.PRE_L2, applyLater(CrateState.SCORE_L2_LEFT),
                     CrateState.PRE_L3, applyLater(CrateState.SCORE_L3_LEFT),
                     CrateState.PRE_L4, applyLater(CrateState.SCORE_L4_LEFT),
-                    CrateState.SCORE_L1_RIGHT, applyLater(CrateState.SCORE_L1_LEFT),
-                    CrateState.SCORE_L2_RIGHT, applyLater(CrateState.SCORE_L2_LEFT),
-                    CrateState.SCORE_L3_RIGHT, applyLater(CrateState.SCORE_L3_LEFT),
-                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.SCORE_L4_LEFT)
+                    CrateState.SCORE_L1_RIGHT, applyLater(CrateState.SCORE_L1_BOTH),
+                    CrateState.SCORE_L2_RIGHT, applyLater(CrateState.SCORE_L2_BOTH),
+                    CrateState.SCORE_L3_RIGHT, applyLater(CrateState.SCORE_L3_BOTH),
+                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.SCORE_L4_BOTH),
+                    CrateState.MANUAL, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_LEFT),
+                    CrateState.EJECT_CRATE_RIGHT, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_BOTH)
                 ),
                 () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_LEFT),
                 crateState
@@ -257,27 +260,46 @@ public class Superstructure {
                     CrateState.PRE_L2, applyLater(CrateState.SCORE_L2_RIGHT),
                     CrateState.PRE_L3, applyLater(CrateState.SCORE_L3_RIGHT),
                     CrateState.PRE_L4, applyLater(CrateState.SCORE_L4_RIGHT),
-                    CrateState.SCORE_L1_LEFT, applyLater(CrateState.SCORE_L1_RIGHT),
-                    CrateState.SCORE_L2_LEFT, applyLater(CrateState.SCORE_L2_RIGHT),
-                    CrateState.SCORE_L3_LEFT, applyLater(CrateState.SCORE_L3_RIGHT),
-                    CrateState.SCORE_L4_LEFT, applyLater(CrateState.SCORE_L4_RIGHT)
+                    CrateState.SCORE_L1_LEFT, applyLater(CrateState.SCORE_L1_BOTH),
+                    CrateState.SCORE_L2_LEFT, applyLater(CrateState.SCORE_L2_BOTH),
+                    CrateState.SCORE_L3_LEFT, applyLater(CrateState.SCORE_L3_BOTH),
+                    CrateState.SCORE_L4_LEFT, applyLater(CrateState.SCORE_L4_BOTH),
+                    CrateState.MANUAL, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_RIGHT),
+                    CrateState.EJECT_CRATE_LEFT, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_BOTH)
                 ),
                 () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_RIGHT),
                 crateState
             );
 
-            m_endScoreFactory = new SelectWithFallbackCommandFactory<>(
+            m_endScoreLeftFactory = new SelectWithFallbackCommandFactory<>(
                 Map.of(
                     CrateState.SCORE_L1_LEFT, applyLater(CrateState.PRE_L1),
-                    CrateState.SCORE_L1_RIGHT, applyLater(CrateState.PRE_L1),
+                    CrateState.SCORE_L1_BOTH, applyLater(CrateState.SCORE_L1_RIGHT),
                     CrateState.SCORE_L2_LEFT, applyLater(CrateState.PRE_L2),
-                    CrateState.SCORE_L2_RIGHT, applyLater(CrateState.PRE_L2),
+                    CrateState.SCORE_L2_BOTH, applyLater(CrateState.SCORE_L2_RIGHT),
                     CrateState.SCORE_L3_LEFT, applyLater(CrateState.PRE_L3),
-                    CrateState.SCORE_L3_RIGHT, applyLater(CrateState.PRE_L3),
+                    CrateState.SCORE_L3_BOTH, applyLater(CrateState.SCORE_L3_RIGHT),
                     CrateState.SCORE_L4_LEFT, applyLater(CrateState.PRE_L4),
-                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.PRE_L4),
+                    CrateState.SCORE_L4_BOTH, applyLater(CrateState.SCORE_L4_RIGHT),
                     CrateState.EJECT_CRATE_LEFT, () -> applyCrateStateGrabberOnly(CrateState.HOME),
-                    CrateState.EJECT_CRATE_RIGHT, () -> applyCrateStateGrabberOnly(CrateState.HOME)
+                    CrateState.EJECT_CRATE_BOTH, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_RIGHT)
+                ),
+                Commands::none,
+                crateState
+            );
+
+            m_endScoreRightFactory = new SelectWithFallbackCommandFactory<>(
+                Map.of(
+                    CrateState.SCORE_L1_RIGHT, applyLater(CrateState.PRE_L1),
+                    CrateState.SCORE_L1_BOTH, applyLater(CrateState.SCORE_L1_LEFT),
+                    CrateState.SCORE_L2_RIGHT, applyLater(CrateState.PRE_L2),
+                    CrateState.SCORE_L2_BOTH, applyLater(CrateState.SCORE_L2_LEFT),
+                    CrateState.SCORE_L3_RIGHT, applyLater(CrateState.PRE_L3),
+                    CrateState.SCORE_L3_BOTH, applyLater(CrateState.SCORE_L3_LEFT),
+                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.PRE_L4),
+                    CrateState.SCORE_L4_BOTH, applyLater(CrateState.SCORE_L4_LEFT),
+                    CrateState.EJECT_CRATE_RIGHT, () -> applyCrateStateGrabberOnly(CrateState.HOME),
+                    CrateState.EJECT_CRATE_BOTH, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_LEFT)
                 ),
                 Commands::none,
                 crateState
@@ -347,9 +369,14 @@ public class Superstructure {
             return m_scoreRightFactory.buildCommand();
         }
 
-        /** Go back to the pre-scoring state of the current level. Does nothing if not scoring. */
-        public Command endScoreCrate() {
-            return m_endScoreFactory.buildCommand();
+        /** Go back to the pre-scoring state of the current level (left released). Does nothing if not scoring. */
+        public Command endScoreLeftCrate() {
+            return m_endScoreLeftFactory.buildCommand();
+        }
+
+        /** Go back to the pre-scoring state of the current level (right released). Does nothing if not scoring. */
+        public Command endScoreRightCrate() {
+            return m_endScoreRightFactory.buildCommand();
         }
 
         /* BALL COMMANDS */

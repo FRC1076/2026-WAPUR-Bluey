@@ -76,6 +76,8 @@ public class Superstructure {
     private final MutableSuperState m_superState;
     private final SuperstructureCommandFactory m_commandFactory;
 
+    private double preScorePresetOffset;
+
     public Superstructure(
         ElevatorSubsystem elevator,
         LeftGrabberSubsystem leftGrabber,
@@ -93,6 +95,8 @@ public class Superstructure {
 
         this.m_superState = new MutableSuperState();
         this.m_commandFactory = new SuperstructureCommandFactory(this);
+
+        preScorePresetOffset = 0;
     }
 
     public MutableSuperState getSuperState() {
@@ -102,6 +106,15 @@ public class Superstructure {
     /** Get the Command factory */
     public SuperstructureCommandFactory getCommandFactory() {
         return m_commandFactory;
+    }
+
+    @AutoLogOutput
+    public double getPreScorePresetOffset() {
+        return preScorePresetOffset;
+    }
+
+    public void setPreScorePresetOffset(double newOffset) {
+        preScorePresetOffset = newOffset;
     }
 
     /** Sets the crate state in the Super State. Does not affect the physical robot. */
@@ -151,7 +164,11 @@ public class Superstructure {
     public Command applyCrateStateAllParallel(CrateState state) {
         return Commands.parallel(
             setCrateState(state),
-            m_elevator.applyPosition(state.elevatorHeightMeters),
+            Commands.either(
+                m_elevator.applyPosition(state.elevatorHeightMeters + preScorePresetOffset),
+                m_elevator.applyPosition(state.elevatorHeightMeters),
+                () -> state.usePresetOffset
+            ),
             m_leftGrabber.applyVoltage(state.leftGrabberVoltage),
             m_rightGrabber.applyVoltage(state.rightGrabberVoltage)
         );

@@ -15,13 +15,14 @@ import frc.robot.Constants.SystemConstants.RobotMode;
 import frc.robot.commands.drive.TeleopDriveCommand;
 import frc.robot.subsystems.Elastic;
 import frc.robot.subsystems.Superstructure;
+import frc.robot.subsystems.SuperstructureConstants;
 import frc.robot.subsystems.SuperstructureVisualizer;
 import frc.robot.subsystems.SuperstructureConstants.BallState;
-import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.drive.DriveIOHardware;
 import frc.robot.subsystems.drive.DriveIOSim;
 import frc.robot.subsystems.drive.DriveSubsystem;
 import frc.robot.subsystems.drive.TunerConstants;
+import frc.robot.subsystems.drive.DriveConstants.DriverControlConstants;
 import frc.robot.subsystems.drum.DrumIODisabled;
 import frc.robot.subsystems.drum.DrumIOKraken;
 import frc.robot.subsystems.drum.DrumSubsystem;
@@ -145,11 +146,11 @@ public class RobotContainer {
         m_drive.configureAutoBuilder();
 
         driveSlewRateLimiter = new DynamicSlewRateLimiter2d(
-            () -> DriveConstants.DriverControlConstants.elevatorAccelerationMap.get(m_elevator.getPosition()), 
+            () -> DriverControlConstants.elevatorAccelerationMap.get(m_elevator.getPosition()), 
             0
         );
 
-        teleopDriveCommand = OIConstants.kEnableSlewRateLimiter
+        teleopDriveCommand = DriverControlConstants.kEnableSlewRateLimiter
             ? new TeleopDriveCommand(
                 m_drive,
                 () -> driveSlewRateLimiter.calculateY(-m_driverController.getLeftX(), -m_driverController.getLeftY()),
@@ -259,6 +260,14 @@ public class RobotContainer {
         m_operatorController.povDown()
             .onTrue(commandFactory.reverseAllBallMotors())
             .onFalse(commandFactory.idleBalls());
+
+        // Adjust pre-scoring preset offset manually
+        m_operatorController.leftActive().and(() -> m_superstructure.getSuperState().getCrateState().usePresetOffset)
+            .whileTrue(Commands.run(
+                () -> m_superstructure.setPreScorePresetOffset(
+                    m_superstructure.getPreScorePresetOffset() + (-1 * m_operatorController.getLeftY() * SuperstructureConstants.kPreScorePresetOffsetInputMultiplier
+                ))
+            ));
 
         // Elevator increment up: right stick pushed up (stick up is negative Y)
         m_operatorController.rightActive()

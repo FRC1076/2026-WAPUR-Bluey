@@ -31,6 +31,9 @@ public class SuperstructureConstants {
     public static final double kGrabberIntakeVolts = GrabberConstants.kIntakeVolts;
     public static final double kGrabberScoreVolts = GrabberConstants.kOuttakeVolts;
 
+    /** Maximum amount to allow the preset offset to be changed every 20 ms */
+    public static final double kPreScorePresetOffsetInputMultiplier = 0.1;
+
     public static enum CrateState {
         /** list of all possible crate states and their inputs: elevator height, left grabber, right grabber */
         HOME(kHomeHeightMeters, 0, 0),
@@ -39,10 +42,10 @@ public class SuperstructureConstants {
         INTAKE_RIGHT(kIntakeHeightMeters, 0, kGrabberIntakeVolts),
         INTAKE_BOTH(kIntakeHeightMeters, kGrabberIntakeVolts, kGrabberIntakeVolts),
 
-        PRE_L1(kPreL1HeightMeters, 0, 0),
-        PRE_L2(kPreL2HeightMeters, 0, 0),
-        PRE_L3(kPreL3HeightMeters, 0, 0),
-        PRE_L4(kPreL4HeightMeters, 0, 0),
+        PRE_L1(kPreL1HeightMeters, 0, 0, true),
+        PRE_L2(kPreL2HeightMeters, 0, 0, true),
+        PRE_L3(kPreL3HeightMeters, 0, 0, true),
+        PRE_L4(kPreL4HeightMeters, 0, 0, true),
 
         EJECT_CRATE_LEFT(0, kGrabberScoreVolts, kGrabberIntakeVolts),
         EJECT_CRATE_RIGHT(0, kGrabberIntakeVolts, kGrabberScoreVolts),
@@ -65,6 +68,7 @@ public class SuperstructureConstants {
         public final double elevatorHeightMeters;
         public final double leftGrabberVoltage;
         public final double rightGrabberVoltage;
+        public final boolean usePresetOffset;
 
         /** constructor for crate states */
         private CrateState(
@@ -75,6 +79,19 @@ public class SuperstructureConstants {
             this.elevatorHeightMeters = elevatorHeightMeters;
             this.leftGrabberVoltage = leftGrabberVoltage;
             this.rightGrabberVoltage = rightGrabberVoltage;
+            this.usePresetOffset = false;
+        }
+
+        private CrateState(
+            double elevatorHeightMeters,
+            double leftGrabberVoltage,
+            double rightGrabberVoltage,
+            boolean usePresetOffset
+        ) {
+            this.elevatorHeightMeters = elevatorHeightMeters;
+            this.leftGrabberVoltage = leftGrabberVoltage;
+            this.rightGrabberVoltage = rightGrabberVoltage;
+            this.usePresetOffset = usePresetOffset;
         }
     }
 

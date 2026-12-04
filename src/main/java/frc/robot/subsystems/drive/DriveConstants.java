@@ -50,6 +50,8 @@ public class DriveConstants {
             elevatorAccelerationMap.put(1.75, 1.9);
             elevatorAccelerationMap.put(2.00, 1.8);
         }
+
+        public static final boolean kEnableSlewRateLimiter = true;
     }
 
     public static class PathPlannerConstants {

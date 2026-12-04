@@ -43,6 +43,7 @@ import frc.robot.subsystems.pickleballintake.PickleballIntakeIODisabled;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeIOKraken;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeSubsystem;
 import lib.control.DynamicSlewRateLimiter2d;
+import lib.extendedcommands.ToggleableTrigger;
 import lib.hardware.hid.SamuraiPS5Controller;
 import lib.hardware.hid.SamuraiXboxController;
 import lib.vision.VisionLocalizationSystem;
@@ -217,8 +218,8 @@ public class RobotContainer {
             .onTrue(commandFactory.runPickleballShootSequence())
             .onFalse(commandFactory.idleBalls());
 
-        // Pickleball intake: D-pad down (held)
-        m_driverController.povDown()
+        // Pickleball intake: D-pad down (toggle)
+        new ToggleableTrigger(m_driverController.povDown(), false).getToggledTrigger()
             .onTrue(commandFactory.intakeBalls())
             .onFalse(commandFactory.idleBalls());
 

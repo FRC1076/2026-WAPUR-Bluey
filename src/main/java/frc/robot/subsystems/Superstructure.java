@@ -9,6 +9,7 @@ import java.util.function.Supplier;
 
 import org.littletonrobotics.junction.AutoLogOutput;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.SuperstructureConstants.BallState;
@@ -114,7 +115,11 @@ public class Superstructure {
     }
 
     public void setPreScorePresetOffset(double newOffset) {
-        preScorePresetOffset = newOffset;
+        preScorePresetOffset = MathUtil.clamp(
+            newOffset,
+            -SuperstructureConstants.kMaxPreScorePresetOffsetMeters,
+            SuperstructureConstants.kMaxPreScorePresetOffsetMeters
+        );
     }
 
     /** Sets the crate state in the Super State. Does not affect the physical robot. */
@@ -164,10 +169,8 @@ public class Superstructure {
     public Command applyCrateStateAllParallel(CrateState state) {
         return Commands.parallel(
             setCrateState(state),
-            Commands.either(
-                m_elevator.applyPosition(state.elevatorHeightMeters + preScorePresetOffset),
-                m_elevator.applyPosition(state.elevatorHeightMeters),
-                () -> state.usePresetOffset
+            m_elevator.applyPosition(
+                () -> state.elevatorHeightMeters + (state.usePresetOffset ? preScorePresetOffset : 0)
             ),
             m_leftGrabber.applyVoltage(state.leftGrabberVoltage),
             m_rightGrabber.applyVoltage(state.rightGrabberVoltage)

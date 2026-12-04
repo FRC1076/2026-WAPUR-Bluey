@@ -32,7 +32,9 @@ public class SuperstructureConstants {
     public static final double kGrabberScoreVolts = GrabberConstants.kOuttakeVolts;
 
     /** Maximum amount to allow the preset offset to be changed every 20 ms */
-    public static final double kPreScorePresetOffsetInputMultiplier = 0.1;
+    public static final double kPreScorePresetOffsetInputMultiplier = 0.01; // 0.5 m/s at full stick
+    /** Furthest the preset offset can be adjusted in either direction */
+    public static final double kMaxPreScorePresetOffsetMeters = 0.15;
 
     public static enum CrateState {
         /** list of all possible crate states and their inputs: elevator height, left grabber, right grabber */

@@ -45,7 +45,6 @@ import frc.robot.subsystems.pickleballintake.PickleballIntakeIODisabled;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeIOKraken;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeSubsystem;
 import lib.control.DynamicSlewRateLimiter2d;
-import lib.extendedcommands.ToggleableTrigger;
 import lib.hardware.hid.SamuraiPS5Controller;
 import lib.hardware.hid.SamuraiXboxController;
 import lib.vision.VisionLocalizationSystem;
@@ -146,7 +145,9 @@ public class RobotContainer {
         m_drive.configureAutoBuilder();
 
         driveSlewRateLimiter = new DynamicSlewRateLimiter2d(
-            () -> DriverControlConstants.elevatorAccelerationMap.get(m_elevator.getPosition()), 
+            // The limiter acts on joystick values (-1 to 1), so convert from m/s/s
+            () -> DriverControlConstants.elevatorAccelerationMap.get(m_elevator.getPosition())
+                / DriverControlConstants.maxTranslationSpeedMPS,
             0
         );
 
@@ -220,15 +221,13 @@ public class RobotContainer {
             .onTrue(commandFactory.runPickleballShootSequence())
             .onFalse(commandFactory.idleBalls());
 
-        // Pickleball intake: D-pad down (toggle) TODO: make sure that pressing d-pad up while the intake is active still starts shooting
-        new ToggleableTrigger(
-            m_driverController.povDown()
-                .or(m_driverController.povUp().and(() -> m_superstructure.getSuperState().getBallState().equals(BallState.INTAKE))
-            ),
-            false
-        ).getToggledTrigger()
-            .onTrue(commandFactory.intakeBalls())
-            .onFalse(commandFactory.idleBalls());
+        // Pickleball intake: D-pad down (toggle). Toggles from the actual ball state so it can't get out of sync
+        m_driverController.povDown()
+            .onTrue(Commands.either(
+                commandFactory.idleBalls(),
+                commandFactory.intakeBalls(),
+                () -> m_superstructure.getSuperState().getBallState() == BallState.INTAKE
+            ));
 
         // Elevator levels 1-4: Cross / Circle / Square / Triangle
         m_driverController.cross().onTrue(commandFactory.preL1());
@@ -263,11 +262,16 @@ public class RobotContainer {
 
         // Adjust pre-scoring preset offset manually
         m_operatorController.leftActive().and(() -> m_superstructure.getSuperState().getCrateState().usePresetOffset)
+            .and(m_operatorController.leftStick().negate())
             .whileTrue(Commands.run(
                 () -> m_superstructure.setPreScorePresetOffset(
                     m_superstructure.getPreScorePresetOffset() + (-1 * m_operatorController.getLeftY() * SuperstructureConstants.kPreScorePresetOffsetInputMultiplier
                 ))
             ));
+
+        // Reset the preset offset to 0: left stick pressed in
+        m_operatorController.leftStick()
+            .onTrue(Commands.runOnce(() -> m_superstructure.setPreScorePresetOffset(0)));
 
         // Elevator increment up: right stick pushed up (stick up is negative Y)
         m_operatorController.rightActive()

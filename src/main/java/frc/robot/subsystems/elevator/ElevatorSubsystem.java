@@ -87,6 +87,11 @@ public class ElevatorSubsystem extends SubsystemBase{
         );
     }
 
+    /** Like applyPosition(double), but reads the height each time the command runs */
+    public Command applyPosition(DoubleSupplier meters) {
+        return Commands.defer(() -> applyPosition(meters.getAsDouble()), Set.of(this));
+    }
+
     /** Moves the elevator target up by one increment */
     public Command incrementUp() {
         return Commands.defer(() -> applyPosition(m_targetMeters + ElevatorConstants.kIncrementMeters), Set.of(this));

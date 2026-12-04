@@ -246,7 +246,9 @@ public class Superstructure {
                     CrateState.SCORE_L1_RIGHT, applyLater(CrateState.SCORE_L1_BOTH),
                     CrateState.SCORE_L2_RIGHT, applyLater(CrateState.SCORE_L2_BOTH),
                     CrateState.SCORE_L3_RIGHT, applyLater(CrateState.SCORE_L3_BOTH),
-                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.SCORE_L4_BOTH)
+                    CrateState.SCORE_L4_RIGHT, applyLater(CrateState.SCORE_L4_BOTH),
+                    CrateState.MANUAL, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_LEFT),
+                    CrateState.EJECT_CRATE_RIGHT, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_BOTH)
                 ),
                 () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_LEFT),
                 crateState
@@ -261,7 +263,9 @@ public class Superstructure {
                     CrateState.SCORE_L1_LEFT, applyLater(CrateState.SCORE_L1_BOTH),
                     CrateState.SCORE_L2_LEFT, applyLater(CrateState.SCORE_L2_BOTH),
                     CrateState.SCORE_L3_LEFT, applyLater(CrateState.SCORE_L3_BOTH),
-                    CrateState.SCORE_L4_LEFT, applyLater(CrateState.SCORE_L4_BOTH)
+                    CrateState.SCORE_L4_LEFT, applyLater(CrateState.SCORE_L4_BOTH),
+                    CrateState.MANUAL, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_RIGHT),
+                    CrateState.EJECT_CRATE_LEFT, () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_BOTH)
                 ),
                 () -> applyCrateStateGrabberOnly(CrateState.EJECT_CRATE_RIGHT),
                 crateState

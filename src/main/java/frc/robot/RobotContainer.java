@@ -16,6 +16,7 @@ import frc.robot.commands.drive.TeleopDriveCommand;
 import frc.robot.subsystems.Elastic;
 import frc.robot.subsystems.Superstructure;
 import frc.robot.subsystems.SuperstructureVisualizer;
+import frc.robot.subsystems.SuperstructureConstants.BallState;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.drive.DriveIOHardware;
 import frc.robot.subsystems.drive.DriveIOSim;
@@ -219,7 +220,12 @@ public class RobotContainer {
             .onFalse(commandFactory.idleBalls());
 
         // Pickleball intake: D-pad down (toggle)
-        new ToggleableTrigger(m_driverController.povDown(), false).getToggledTrigger()
+        new ToggleableTrigger(
+            m_driverController.povDown()
+                .or(m_driverController.povUp().and(() -> m_superstructure.getSuperState().getBallState().equals(BallState.INTAKE))
+            ),
+            false
+        ).getToggledTrigger()
             .onTrue(commandFactory.intakeBalls())
             .onFalse(commandFactory.idleBalls());
 

@@ -44,16 +44,21 @@ public class SuperstructureConstants {
         PRE_L3(kPreL3HeightMeters, 0, 0),
         PRE_L4(kPreL4HeightMeters, 0, 0),
 
-        EJECT_CRATE_LEFT(0, kGrabberScoreVolts, 0),
-        EJECT_CRATE_RIGHT(0, 0, kGrabberScoreVolts),
+        EJECT_CRATE_LEFT(0, kGrabberScoreVolts, kGrabberIntakeVolts),
+        EJECT_CRATE_RIGHT(0, kGrabberIntakeVolts, kGrabberScoreVolts),
+        EJECT_CRATE_BOTH(0, kGrabberScoreVolts, kGrabberScoreVolts),
         SCORE_L1_LEFT(kScoreL1HeightMeters, kGrabberScoreVolts, kGrabberIntakeVolts),
         SCORE_L1_RIGHT(kScoreL1HeightMeters, kGrabberIntakeVolts, kGrabberScoreVolts),
+        SCORE_L1_BOTH(kScoreL1HeightMeters, kGrabberScoreVolts, kGrabberScoreVolts),
         SCORE_L2_LEFT(kScoreL2HeightMeters, kGrabberScoreVolts, kGrabberIntakeVolts),
         SCORE_L2_RIGHT(kScoreL2HeightMeters, kGrabberIntakeVolts, kGrabberScoreVolts),
+        SCORE_L2_BOTH(kScoreL2HeightMeters, kGrabberScoreVolts, kGrabberScoreVolts),
         SCORE_L3_LEFT(kScoreL3HeightMeters, kGrabberScoreVolts, kGrabberIntakeVolts),
         SCORE_L3_RIGHT(kScoreL3HeightMeters, kGrabberIntakeVolts, kGrabberScoreVolts),
+        SCORE_L3_BOTH(kScoreL3HeightMeters, kGrabberScoreVolts, kGrabberScoreVolts),
         SCORE_L4_LEFT(kScoreL4HeightMeters, kGrabberScoreVolts, kGrabberIntakeVolts),
         SCORE_L4_RIGHT(kScoreL4HeightMeters, kGrabberIntakeVolts, kGrabberScoreVolts),
+        SCORE_L4_BOTH(kScoreL4HeightMeters, kGrabberScoreVolts, kGrabberScoreVolts),
         
         MANUAL(0, 0, 0);
 

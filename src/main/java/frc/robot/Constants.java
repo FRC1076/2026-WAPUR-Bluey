@@ -27,6 +27,8 @@ public final class Constants {
         public static final int kDriverControllerPort = 0;
         public static final int kOperatorControllerPort = 1;
         public static final double kStickTriggerThreshold = 0.5; // how far a stick must be pushed to count as a button press
+
+        public static final boolean kEnableSlewRateLimiter = false;
     }
 
     public static class SystemConstants {

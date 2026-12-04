@@ -147,10 +147,17 @@ public class RobotContainer {
             0
         );
 
-        teleopDriveCommand = new TeleopDriveCommand(
+        teleopDriveCommand = OIConstants.kEnableSlewRateLimiter
+        ? new TeleopDriveCommand(
             m_drive,
             () -> driveSlewRateLimiter.calculateY(-m_driverController.getLeftX(), -m_driverController.getLeftY()),
             () -> driveSlewRateLimiter.calculateX(-m_driverController.getLeftX(), -m_driverController.getLeftY()),
+            () -> -m_driverController.getRightX()
+        )
+        : new TeleopDriveCommand(
+            m_drive,
+            () -> -m_driverController.getLeftY(),
+            () -> -m_driverController.getLeftX(),
             () -> -m_driverController.getRightX()
         );
 

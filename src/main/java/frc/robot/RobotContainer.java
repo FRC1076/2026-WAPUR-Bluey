@@ -219,7 +219,7 @@ public class RobotContainer {
             .onTrue(commandFactory.runPickleballShootSequence())
             .onFalse(commandFactory.idleBalls());
 
-        // Pickleball intake: D-pad down (toggle)
+        // Pickleball intake: D-pad down (toggle) TODO: make sure that pressing d-pad up while the intake is active still starts shooting
         new ToggleableTrigger(
             m_driverController.povDown()
                 .or(m_driverController.povUp().and(() -> m_superstructure.getSuperState().getBallState().equals(BallState.INTAKE))

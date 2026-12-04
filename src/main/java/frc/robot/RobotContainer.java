@@ -145,7 +145,9 @@ public class RobotContainer {
         m_drive.configureAutoBuilder();
 
         driveSlewRateLimiter = new DynamicSlewRateLimiter2d(
-            () -> DriverControlConstants.elevatorAccelerationMap.get(m_elevator.getPosition()), 
+            // The limiter acts on joystick values (-1 to 1), so convert from m/s/s
+            () -> DriverControlConstants.elevatorAccelerationMap.get(m_elevator.getPosition())
+                / DriverControlConstants.maxTranslationSpeedMPS,
             0
         );
 

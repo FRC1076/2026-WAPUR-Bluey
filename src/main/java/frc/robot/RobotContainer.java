@@ -45,7 +45,6 @@ import frc.robot.subsystems.pickleballintake.PickleballIntakeIODisabled;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeIOKraken;
 import frc.robot.subsystems.pickleballintake.PickleballIntakeSubsystem;
 import lib.control.DynamicSlewRateLimiter2d;
-import lib.extendedcommands.ToggleableTrigger;
 import lib.hardware.hid.SamuraiPS5Controller;
 import lib.hardware.hid.SamuraiXboxController;
 import lib.vision.VisionLocalizationSystem;
@@ -220,15 +219,13 @@ public class RobotContainer {
             .onTrue(commandFactory.runPickleballShootSequence())
             .onFalse(commandFactory.idleBalls());
 
-        // Pickleball intake: D-pad down (toggle) TODO: make sure that pressing d-pad up while the intake is active still starts shooting
-        new ToggleableTrigger(
-            m_driverController.povDown()
-                .or(m_driverController.povUp().and(() -> m_superstructure.getSuperState().getBallState().equals(BallState.INTAKE))
-            ),
-            false
-        ).getToggledTrigger()
-            .onTrue(commandFactory.intakeBalls())
-            .onFalse(commandFactory.idleBalls());
+        // Pickleball intake: D-pad down (toggle). Toggles from the actual ball state so it can't get out of sync
+        m_driverController.povDown()
+            .onTrue(Commands.either(
+                commandFactory.idleBalls(),
+                commandFactory.intakeBalls(),
+                () -> m_superstructure.getSuperState().getBallState() == BallState.INTAKE
+            ));
 
         // Elevator levels 1-4: Cross / Circle / Square / Triangle
         m_driverController.cross().onTrue(commandFactory.preL1());

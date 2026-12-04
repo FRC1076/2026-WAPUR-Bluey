@@ -40,15 +40,15 @@ public class DriveConstants {
         /** Maps an elevator height from the bottom in meters to a maximum safe translation acceleration in m/s/s */
         public static final InterpolatingDoubleTreeMap elevatorAccelerationMap = new InterpolatingDoubleTreeMap();
         static {
-            // Values estimated by Claude. They work on a lot of assumptions so it would be best if they were updated
-            elevatorAccelerationMap.put(0.25, 7.4);
-            elevatorAccelerationMap.put(0.50, 4.2);
-            elevatorAccelerationMap.put(0.75, 3.6);
-            elevatorAccelerationMap.put(1.00, 3.1);
-            elevatorAccelerationMap.put(1.25, 2.8);
-            elevatorAccelerationMap.put(1.50, 2.5);
-            elevatorAccelerationMap.put(1.75, 2.2);
-            elevatorAccelerationMap.put(2.00, 2.0);
+            // Guestimated values
+            elevatorAccelerationMap.put(0.25, 7.0);
+            elevatorAccelerationMap.put(0.50, 4.0);
+            elevatorAccelerationMap.put(0.75, 3.0);
+            elevatorAccelerationMap.put(1.00, 2.8);
+            elevatorAccelerationMap.put(1.25, 2.5);
+            elevatorAccelerationMap.put(1.50, 2.0);
+            elevatorAccelerationMap.put(1.75, 1.9);
+            elevatorAccelerationMap.put(2.00, 1.8);
         }
     }
 

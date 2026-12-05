@@ -263,10 +263,13 @@ public class RobotContainer {
         // Adjust pre-scoring preset offset manually
         m_operatorController.leftActive().and(() -> m_superstructure.getSuperState().getCrateState().usePresetOffset)
             .and(m_operatorController.leftStick().negate())
-            .whileTrue(Commands.run(
-                () -> m_superstructure.setPreScorePresetOffset(
-                    m_superstructure.getPreScorePresetOffset() + (-1 * m_operatorController.getLeftY() * SuperstructureConstants.kPreScorePresetOffsetInputMultiplier
-                ))
+            .whileTrue(Commands.sequence(
+                Commands.run(
+                    () -> m_superstructure.setPreScorePresetOffset(
+                        m_superstructure.getPreScorePresetOffset() + (-1 * m_operatorController.getLeftY() * SuperstructureConstants.kPreScorePresetOffsetInputMultiplier
+                    ))
+                ),
+                m_superstructure.applyCrateStateAllParallel(m_superstructure.getSuperState().getCrateState())
             ));
 
         // Reset the preset offset to 0: left stick pressed in

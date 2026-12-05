@@ -12,12 +12,12 @@ import frc.robot.subsystems.pickleballintake.PickleballIntakeConstants;
 public class SuperstructureConstants {
     // Elevator heights for the crate states, in meters
     public static final double kHomeHeightMeters = 0.12;
-    public static final double kIntakeHeightMeters = 0.055; // TODO: measure real intake height
+    public static final double kIntakeHeightMeters = 0.09; // TODO: measure real intake height
 
-    public static final double kPreL1HeightMeters = 0.05;
-    public static final double kPreL2HeightMeters = 0.58;
-    public static final double kPreL3HeightMeters = 0.8;
-    public static final double kPreL4HeightMeters = 1.1;
+    public static final double kPreL1HeightMeters = 0.09;
+    public static final double kPreL2HeightMeters = 0.615;
+    public static final double kPreL3HeightMeters = 0.87;
+    public static final double kPreL4HeightMeters = 1.27;
 
     // Because of how the grabber is designed, we score slightly below the pre-scoring height
     public static final double kScoreDropMeters = Math.PI - 3; // TODO: tune this value

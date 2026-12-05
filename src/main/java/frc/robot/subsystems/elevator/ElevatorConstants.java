@@ -30,7 +30,7 @@ public class ElevatorConstants {
     public static final double kJerkMetersPerSec3 = 0; // target jerk (0 = no jerk limit)
 
     // gains in SI units (volts per meter), TODO: tune these values
-    public static final double kP = 40;
+    public static final double kP = 25;
     public static final double kI = 0;
     public static final double kD = 1;
     public static final double kS = 0.10;

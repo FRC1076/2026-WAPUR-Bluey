@@ -5,6 +5,7 @@
 package frc.robot.subsystems;
 
 import java.util.Map;
+import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 
 import org.littletonrobotics.junction.AutoLogOutput;
@@ -120,6 +121,38 @@ public class Superstructure {
             -SuperstructureConstants.kMaxPreScorePresetOffsetMeters,
             SuperstructureConstants.kMaxPreScorePresetOffsetMeters
         );
+    }
+
+    /**
+     * If the current crate state uses the preset offset, re-sends the elevator to
+     * that state's height plus the current offset.
+     */
+    private void reapplyPresetOffset() {
+        CrateState state = m_superState.getCrateState();
+        if (state.usePresetOffset) {
+            m_elevator.setTargetMeters(state.elevatorHeightMeters + preScorePresetOffset);
+        }
+    }
+
+    /**
+     * While running, changes the preset offset by the supplied amount every loop
+     * and moves the elevator to match.
+     * Does not require the elevator, so it doesn't interrupt preset commands; it only
+     * moves the elevator while the crate state uses the preset offset.
+     */
+    public Command adjustPresetOffset(DoubleSupplier metersPerLoop) {
+        return Commands.run(() -> {
+            setPreScorePresetOffset(preScorePresetOffset + metersPerLoop.getAsDouble());
+            reapplyPresetOffset();
+        });
+    }
+
+    /** Sets the preset offset back to 0 and moves the elevator to match */
+    public Command resetPresetOffset() {
+        return Commands.runOnce(() -> {
+            setPreScorePresetOffset(0);
+            reapplyPresetOffset();
+        });
     }
 
     /** Sets the crate state in the Super State. Does not affect the physical robot. */

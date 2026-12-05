@@ -78,13 +78,13 @@ public class ElevatorSubsystem extends SubsystemBase{
 
     /** Tells the elevator to go to (and hold) the given height */
     public Command applyPosition(double meters) {
-        return Commands.runOnce(
-            () -> {
-                m_targetMeters = MathUtil.clamp(meters, ElevatorConstants.kBackwardPositionLimit, ElevatorConstants.kForwardPositionLimit);
-                io.setPosition(m_targetMeters);
-            },
-            this
-        );
+        return Commands.runOnce(() -> setTargetMeters(meters), this);
+    }
+
+    /** Sends the elevator to (and holds) the given height right away. Not a command. */
+    public void setTargetMeters(double meters) {
+        m_targetMeters = MathUtil.clamp(meters, ElevatorConstants.kBackwardPositionLimit, ElevatorConstants.kForwardPositionLimit);
+        io.setPosition(m_targetMeters);
     }
 
     /** Like applyPosition(double), but reads the height each time the command runs */

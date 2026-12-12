@@ -5,6 +5,12 @@
     "data": {
       "commands": [
         {
+          "type": "named",
+          "data": {
+            "name": "Home Crates"
+          }
+        },
+        {
           "type": "path",
           "data": {
             "pathName": "Drive Out"
@@ -14,6 +20,36 @@
           "type": "path",
           "data": {
             "pathName": "Drive to Shoot"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "Clear Flywheel"
+          }
+        },
+        {
+          "type": "wait",
+          "data": {
+            "waitTime": 1.5
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "Spin Up Flywheel"
+          }
+        },
+        {
+          "type": "wait",
+          "data": {
+            "waitTime": 1.5
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "Shoot Balls"
           }
         }
       ]

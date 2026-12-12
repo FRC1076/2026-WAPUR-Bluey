@@ -18,7 +18,7 @@ public class DrumConstants {
     // Voltage and current limits
     public static final double kMaxVoltage = 12;
     public static final double kSupplyCurrentLimit = 40;
-    public static final double kStatorCurrentLimit = 80;
+    public static final double kStatorCurrentLimit = 120;
 
     public static final InvertedValue kInverted = InvertedValue.Clockwise_Positive; // TODO: confirm direction
     public static final NeutralModeValue kNeutralMode = NeutralModeValue.Brake; // Let the drum spin down freely, TODO: confirm that we want this

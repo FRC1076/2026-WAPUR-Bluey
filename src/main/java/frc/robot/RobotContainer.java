@@ -17,6 +17,7 @@ import frc.robot.subsystems.Elastic;
 import frc.robot.subsystems.Superstructure;
 import frc.robot.subsystems.SuperstructureConstants;
 import frc.robot.subsystems.SuperstructureVisualizer;
+import frc.robot.subsystems.Superstructure.SuperstructureCommandFactory;
 import frc.robot.subsystems.SuperstructureConstants.BallState;
 import frc.robot.subsystems.drive.DriveIOHardware;
 import frc.robot.subsystems.drive.DriveIOSim;
@@ -50,6 +51,7 @@ import lib.hardware.hid.SamuraiXboxController;
 import lib.vision.VisionLocalizationSystem;
 
 import com.ctre.phoenix6.CANBus.CANBusStatus;
+import com.pathplanner.lib.auto.NamedCommands;
 
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
@@ -352,7 +354,11 @@ public class RobotContainer {
     }
 
     public void registerNamedCommands() {
-
+        SuperstructureCommandFactory commandFactory = m_superstructure.getCommandFactory();
+        NamedCommands.registerCommand("Home Crates", commandFactory.homeCrates());
+        NamedCommands.registerCommand("Clear Flywheel", commandFactory.clearBallsFromFlywheel());
+        NamedCommands.registerCommand("Spin Up Flywheel", commandFactory.spinUpFlywheel());
+        NamedCommands.registerCommand("Shoot Balls", commandFactory.shootBalls());
     }
 
     public CANBusStatus getCANivoreBusStatus() {
